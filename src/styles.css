@@ -1234,6 +1234,11 @@ body::before {
   grid-column: 2;
 }
 
+/* Une fois le bouton « Ouvrir mon cadeau » affiché, « Passer le jeu » n'a plus de raison d'être. */
+.game:has(.story__open) .game__skip {
+  visibility: hidden;
+}
+
 .story__controls .game__count {
   grid-column: 3;
   justify-self: end;

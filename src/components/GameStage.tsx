@@ -28,7 +28,8 @@ const GAMES: Record<GameId, GameInfo> = {
     rule: 'Touche pour lire la suite.',
     Component: StoryGame,
     wonText: 'C’est parti ♥',
-    celebration: 1500,
+    // Elle vient de toucher « Ouvrir mon cadeau » : le mot arrive presque tout de suite.
+    celebration: 700,
     replayLabel: 'Revoir la conversation',
   },
   tree: {

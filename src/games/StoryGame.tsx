@@ -213,14 +213,6 @@ export function StoryGame({ gift, replay = false, onWin }: GameProps) {
 
   useEffect(() => () => window.clearTimeout(followTimer.current), [])
 
-  useEffect(() => {
-    // À la relecture, on la laisse lire tranquillement : c'est elle qui revient au mot.
-    if (!complete || replay) return
-    // On laisse le temps de lire la dernière bulle avant de passer au mot.
-    const pause = window.setTimeout(onWin, 2200)
-    return () => window.clearTimeout(pause)
-  }, [complete, replay, onWin])
-
   const next = () => setShown((count) => Math.min(total, count + 1))
 
   return (
@@ -251,6 +243,13 @@ export function StoryGame({ gift, replay = false, onWin }: GameProps) {
         {!complete && (
           <button type="button" className="button story__next" onClick={next}>
             La suite
+          </button>
+        )}
+        {/* Rien ne s'enchaîne tout seul : elle lit la dernière bulle à son rythme, puis ouvre son cadeau.
+            À la relecture, c'est le bouton « Revenir au mot » qui prend le relais. */}
+        {complete && !replay && (
+          <button type="button" className="button story__next story__open" onClick={onWin}>
+            Ouvrir mon cadeau
           </button>
         )}
         <p className="game__count" aria-hidden="true">
