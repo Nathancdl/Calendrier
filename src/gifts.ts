@@ -8,7 +8,8 @@
  * 'player' le baladeur à molette (ses 24 titres se modifient dans src/games/PlayerGame.tsx) ·
  * 'shell' le bonneteau de Noël (Winnie caché derrière une des trois boules) ·
  * 'still' ne bouge pas (Winnie prépare le plateau tant qu'elle ne touche pas l'écran) ·
- * 'spray' parfume le panier (un pschitt à chaque toucher, à mettre partout).
+ * 'spray' parfume le panier (un pschitt à chaque toucher, à mettre partout) ·
+ * 'photo' la photo correcte (déclencher quand vous souriez tous les deux, les yeux ouverts).
  * Les cartes et les questions se modifient dans src/games/ChoiceGame.tsx, les messages dans src/games/StoryGame.tsx.
  */
 export type GameId =
@@ -25,6 +26,7 @@ export type GameId =
   | 'shell'
   | 'still'
   | 'spray'
+  | 'photo'
 
 export type Gift = {
   /** Jour de décembre (1 à 24). */
@@ -106,7 +108,7 @@ export const GIFTS: Gift[] = [
     title: 'Des chaussettes bien hautes',
     game: 'memory',
     message:
-      'Pour avoir chaud jusqu’au bout des orteils tout l’hiver.\nBien hautes : zéro soquette, promis.\nViens les chercher.',
+      'Pour avoir chaud jusqu’au bout des orteils tout l’hiver.\nBien hautes : zéro soquette, promis.',
   },
   {
     day: 8,
@@ -120,9 +122,11 @@ export const GIFTS: Gift[] = [
   {
     day: 9,
     emoji: '📸',
-    title: 'Un photomaton à deux',
+    title: 'Un appareil photo jetable',
+    game: 'photo',
+    // À utiliser le samedi 12 (expo, photomaton, marché de Noël, soirée) : le mot ne dévoile pas le programme.
     message:
-      'Tu avais raison : on n’a aucune photo correcte de nous deux.\nDirection le photomaton, grimaces autorisées.',
+      'Tu avais raison : on n’a aucune photo correcte de nous deux.\nUn appareil photo jetable pour rattraper ça.\nGarde-le pour samedi 12.',
   },
   {
     day: 10,
@@ -146,7 +150,7 @@ export const GIFTS: Gift[] = [
     title: 'L’océan, puis le marché de Noël',
     game: 'scratch',
     message:
-      'Aujourd’hui, je t’emmène voir l’océan sans quitter Paris, à l’Atelier des Lumières.\nEt après, marché de Noël : vin chaud obligatoire.',
+      'N’oublie pas l’appareil photo jetable en partant : on ira faire développer toutes les photos de la journée des bibs.\nAujourd’hui, je t’emmène voir l’océan sans quitter Paris, à l’Atelier des Lumières.\nEnsuite photomaton, grimaces autorisées, puis marché de Noël : vin chaud obligatoire.\nEt ce soir, on retrouve les copains.',
   },
   {
     day: 13,

@@ -1142,7 +1142,8 @@ body::before {
 .player__hint,
 .shell__hint,
 .still__hint,
-.spray__hint {
+.spray__hint,
+.photo__hint {
   min-height: 1.3em;
   margin: 0;
   font-size: 0.8rem;
@@ -1779,6 +1780,272 @@ body::before {
   border-radius: 5px;
   background: linear-gradient(90deg, var(--amber), var(--brick));
   transition: width 0.25s ease-out;
+}
+
+/* La photo correcte : l'appareil jetable et son viseur */
+
+.photo {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 11px 10px;
+  border-radius: 18px;
+  /* Le carton jaune de l'appareil jetable. */
+  background: linear-gradient(160deg, #f0c056, #d79a2c 70%, #c4861f);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -4px 0 rgba(120, 70, 10, 0.3),
+    0 5px 10px rgba(43, 26, 34, 0.22);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Le viseur : un soir de marché de Noël, flou derrière vous deux. */
+.photo__view {
+  position: relative;
+  height: 172px;
+  border: 5px solid #1f1a22;
+  border-radius: 12px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 14% 24%, rgba(255, 207, 122, 0.5) 0 9px, transparent 11px),
+    radial-gradient(circle at 34% 12%, rgba(233, 182, 173, 0.45) 0 6px, transparent 8px),
+    radial-gradient(circle at 58% 20%, rgba(255, 207, 122, 0.4) 0 11px, transparent 13px),
+    radial-gradient(circle at 82% 10%, rgba(255, 255, 255, 0.35) 0 7px, transparent 9px),
+    radial-gradient(circle at 92% 34%, rgba(255, 207, 122, 0.35) 0 8px, transparent 10px),
+    linear-gradient(#1a2256, #2b2f6d 60%, #3a3170);
+  box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+}
+
+.photo__face {
+  position: absolute;
+  /* Un peu au-dessus du milieu : le verdict s'affiche en bas sans cacher les bouches. */
+  top: 47%;
+  width: 78px;
+  height: 78px;
+  margin: -39px 0 0 -39px;
+  will-change: transform;
+}
+
+.photo__face--her {
+  left: 33%;
+}
+
+.photo__face--him {
+  left: 67%;
+}
+
+.photo__face svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.35));
+}
+
+/* Quelqu'un bouscule : tout tremble, la photo serait floue. */
+.photo__view[data-shake='true'] .photo__face svg {
+  animation: photo-shake 0.12s linear infinite;
+  filter: blur(1.6px) drop-shadow(0 4px 5px rgba(0, 0, 0, 0.35));
+}
+
+/* Les quatre coins du cadre, comme dans un viseur. */
+.photo__marks i {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 0 solid rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+}
+
+.photo__marks i:nth-child(1) {
+  top: 9px;
+  left: 9px;
+  border-width: 2px 0 0 2px;
+}
+
+.photo__marks i:nth-child(2) {
+  top: 9px;
+  right: 9px;
+  border-width: 2px 2px 0 0;
+}
+
+.photo__marks i:nth-child(3) {
+  bottom: 9px;
+  left: 9px;
+  border-width: 0 0 2px 2px;
+}
+
+.photo__marks i:nth-child(4) {
+  right: 9px;
+  bottom: 9px;
+  border-width: 0 2px 2px 0;
+}
+
+.photo__flash {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #fff;
+  pointer-events: none;
+  animation: photo-flash 0.45s ease-out both;
+}
+
+.photo__call {
+  position: absolute;
+  bottom: 9px;
+  left: 50%;
+  z-index: 4;
+  margin: 0;
+  padding: 4px 13px;
+  border-radius: 999px;
+  background: var(--cream);
+  color: #2b1a22;
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 100;
+  font-weight: 620;
+  font-size: 1.02rem;
+  white-space: nowrap;
+  translate: -50% 0;
+  animation: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s both;
+  pointer-events: none;
+}
+
+.photo__call[data-good='true'] {
+  background: var(--amber);
+}
+
+/* Sous le viseur : le compteur de poses, le déclencheur, la molette d'avance du film. */
+.photo__controls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.photo__film {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  justify-self: start;
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #1f1a22;
+  color: #fdf6e8;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.photo__film strong {
+  min-width: 1.3em;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  text-align: right;
+}
+
+.photo__shutter {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 4px solid #1f1a22;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 30%, #d9545f, #96303a 62%, #6e1f29);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.3),
+    0 3px 0 #7a5410,
+    0 5px 7px rgba(43, 26, 34, 0.3);
+  cursor: pointer;
+  transition: transform 0.08s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.photo__shutter:active,
+.photo__shutter[data-busy='true'] {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.3),
+    0 0 0 #7a5410,
+    0 2px 3px rgba(43, 26, 34, 0.3);
+}
+
+.photo__shutter:focus-visible {
+  outline: 2px solid #1a2256;
+  outline-offset: 3px;
+}
+
+.photo__wheel {
+  justify-self: end;
+  width: 46px;
+  height: 22px;
+  border-radius: 6px;
+  background: repeating-linear-gradient(90deg, #1f1a22 0 3px, #4a424d 3px 6px);
+  box-shadow: inset 0 0 0 2px #1f1a22;
+}
+
+/* Les tirages réussis, posés côte à côte. */
+.photo-prints {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-prints__slot {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 46px;
+  border: 1.5px dashed rgba(150, 48, 58, 0.4);
+  border-radius: 6px;
+}
+
+.photo-prints__slot[data-filled='true'] {
+  border-color: transparent;
+}
+
+.photo-prints__print {
+  display: block;
+  width: 54px;
+  padding: 4px 4px 8px;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 3px 6px rgba(43, 26, 34, 0.28);
+  rotate: -4deg;
+  animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.photo-prints__slot:nth-child(2) .photo-prints__print {
+  rotate: 3deg;
+}
+
+.photo-prints__slot:nth-child(3) .photo-prints__print {
+  rotate: -2deg;
+}
+
+.photo-prints__print span {
+  display: flex;
+  gap: 1px;
+  align-items: flex-end;
+  justify-content: center;
+  height: 30px;
+  padding-top: 5px;
+  border-radius: 2px;
+  background: linear-gradient(#1a2256, #3a3170);
+  overflow: hidden;
+}
+
+.photo-prints__print svg {
+  width: 21px;
+  height: 21px;
+}
+
+.photo-prints .game__count {
+  margin-left: 4px;
 }
 
 /* Carte à gratter */
@@ -2802,6 +3069,27 @@ body::before {
   50% {
     filter: brightness(1.15) saturate(1.3);
     transform: scale(1.03);
+  }
+}
+
+@keyframes photo-flash {
+  from {
+    opacity: 0.95;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes photo-shake {
+  0% {
+    transform: translate(-3px, 1px);
+  }
+  50% {
+    transform: translate(3px, -2px);
+  }
+  100% {
+    transform: translate(-2px, 2px);
   }
 }
 

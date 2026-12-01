@@ -4,6 +4,7 @@ import { FlagsGame, QuizGame } from '../games/ChoiceGame'
 import { DipGame } from '../games/DipGame'
 import { MemoryGame } from '../games/MemoryGame'
 import { PenaltyGame } from '../games/PenaltyGame'
+import { PhotoGame } from '../games/PhotoGame'
 import { PlayerGame } from '../games/PlayerGame'
 import { ScratchGame } from '../games/ScratchGame'
 import { ShellGame } from '../games/ShellGame'
@@ -80,6 +81,13 @@ const GAMES: Record<GameId, GameInfo> = {
     Component: SprayGame,
     wonText: 'Ça sent Winnie ♥',
     replayLabel: 'Reparfumer le panier',
+  },
+  photo: {
+    title: 'La photo correcte',
+    rule: 'Trois photos où on sourit tous les deux, les yeux ouverts.',
+    Component: PhotoGame,
+    wonText: 'Enfin une photo correcte ♥',
+    replayLabel: 'Refaire des photos',
   },
   scratch: { title: 'Gratte pour découvrir', rule: 'Frotte la carte avec ton doigt.', Component: ScratchGame },
   memory: { title: 'Les chaussettes dépareillées', rule: 'Retrouve les six paires.', Component: MemoryGame },
