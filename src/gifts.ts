@@ -3,10 +3,11 @@
  * 'scratch' carte à gratter · 'memory' paires de chaussettes · 'catch' attrape les bo bun · 'penalty' tirs au but ·
  * 'tree' le sapin des 24 jours (le final : on y accroche les souvenirs de tout le mois) ·
  * 'flags' red flag ou green flag · 'quiz' le quiz sur vous deux ·
- * 'story' votre histoire rejouée en messages (l'ouverture du calendrier).
+ * 'story' votre histoire rejouée en messages (l'ouverture du calendrier) ·
+ * 'dip' tremper des écorces d'orange dans le chocolat.
  * Les cartes et les questions se modifient dans src/games/ChoiceGame.tsx, les messages dans src/games/StoryGame.tsx.
  */
-export type GameId = 'scratch' | 'memory' | 'catch' | 'penalty' | 'tree' | 'flags' | 'quiz' | 'story'
+export type GameId = 'scratch' | 'memory' | 'catch' | 'penalty' | 'tree' | 'flags' | 'quiz' | 'story' | 'dip'
 
 export type Gift = {
   /** Jour de décembre (1 à 24). */
@@ -44,10 +45,11 @@ export const GIFTS: Gift[] = [
   },
   {
     day: 2,
-    emoji: '🍫',
-    title: 'Ton chocolat préféré',
-    game: 'scratch',
-    message: 'Parce qu’un mois de décembre sans chocolat, ça n’existe pas.\nIl t’attend sagement au panier pour ton retour.',
+    emoji: '🍊',
+    title: 'Des orangettes de chez Chapon',
+    game: 'dip',
+    message:
+      'Parce qu’un mois de décembre sans chocolat, ça n’existe pas.\nLes tiennes étaient pour de faux, celles-ci sont bien réelles : elles t’attendent sagement au panier pour ton retour.',
   },
   {
     day: 3,

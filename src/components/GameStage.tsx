@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ComponentType } from 'react'
 import { CatchGame } from '../games/CatchGame'
 import { FlagsGame, QuizGame } from '../games/ChoiceGame'
+import { DipGame } from '../games/DipGame'
 import { MemoryGame } from '../games/MemoryGame'
 import { PenaltyGame } from '../games/PenaltyGame'
 import { ScratchGame } from '../games/ScratchGame'
@@ -38,6 +39,11 @@ const GAMES: Record<GameId, GameInfo> = {
     Component: TreeGame,
     wonText: 'Joyeux Noël ♥',
     celebration: 2600,
+  },
+  dip: {
+    title: 'Trempe les orangettes',
+    rule: 'Maintiens pour tremper, relâche au bon moment.',
+    Component: DipGame,
   },
   scratch: { title: 'Gratte pour découvrir', rule: 'Frotte la carte avec ton doigt.', Component: ScratchGame },
   memory: { title: 'Les chaussettes dépareillées', rule: 'Retrouve les six paires.', Component: MemoryGame },
