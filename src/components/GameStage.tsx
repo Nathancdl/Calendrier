@@ -7,6 +7,7 @@ import { PenaltyGame } from '../games/PenaltyGame'
 import { PlayerGame } from '../games/PlayerGame'
 import { ScratchGame } from '../games/ScratchGame'
 import { ShellGame } from '../games/ShellGame'
+import { StillGame } from '../games/StillGame'
 import { StoryGame } from '../games/StoryGame'
 import { TreeGame } from '../games/TreeGame'
 import type { GameProps } from '../games/types'
@@ -64,6 +65,13 @@ const GAMES: Record<GameId, GameInfo> = {
     rule: 'Il se cache derrière une boule. Ne la quitte pas des yeux.',
     Component: ShellGame,
     wonText: 'Il est à toi ♥',
+  },
+  still: {
+    title: 'Ne bouge pas',
+    rule: 'Je m’occupe de tout. Toi, tu ne touches à rien.',
+    Component: StillGame,
+    wonText: 'C’est servi ♥',
+    replayLabel: 'Revoir le plateau',
   },
   scratch: { title: 'Gratte pour découvrir', rule: 'Frotte la carte avec ton doigt.', Component: ScratchGame },
   memory: { title: 'Les chaussettes dépareillées', rule: 'Retrouve les six paires.', Component: MemoryGame },

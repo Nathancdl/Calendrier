@@ -6,7 +6,8 @@
  * 'story' votre histoire rejouée en messages (l'ouverture du calendrier) ·
  * 'dip' tremper des écorces d'orange dans le chocolat ·
  * 'player' le baladeur à molette (ses 24 titres se modifient dans src/games/PlayerGame.tsx) ·
- * 'shell' le bonneteau de Noël (Winnie caché derrière une des trois boules).
+ * 'shell' le bonneteau de Noël (Winnie caché derrière une des trois boules) ·
+ * 'still' ne bouge pas (Winnie prépare le plateau tant qu'elle ne touche pas l'écran).
  * Les cartes et les questions se modifient dans src/games/ChoiceGame.tsx, les messages dans src/games/StoryGame.tsx.
  */
 export type GameId =
@@ -21,6 +22,7 @@ export type GameId =
   | 'dip'
   | 'player'
   | 'shell'
+  | 'still'
 
 export type Gift = {
   /** Jour de décembre (1 à 24). */
@@ -93,6 +95,7 @@ export const GIFTS: Gift[] = [
     day: 6,
     emoji: '🥐',
     title: 'Un petit-déjeuner au lit',
+    game: 'still',
     message: 'Ne bouge pas, je m’occupe de tout.\nCe week-end, ou quand tu voudras.',
   },
   {
