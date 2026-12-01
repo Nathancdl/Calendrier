@@ -7,10 +7,23 @@ export const DAYS = Array.from({ length: 24 }, (_, i) => i + 1)
  * En développement uniquement, on peut simuler une date pour tester :
  *   http://localhost:5173/?date=2026-12-05
  *   http://localhost:5173/?date=2026-11-30T23:59:50   (pour voir le passage à minuit)
- * Une fois le site en ligne, ce paramètre est ignoré : pas de triche possible.
+ * Une fois le site en ligne, ce paramètre est ignoré : pas de triche possible… sauf avec la clé ci-dessous.
  */
+
+/*
+ * La clé de test, gardée exprès pour pouvoir essayer chaque porte sur le vrai site avant son jour :
+ *   https://calendrier-des-zozo.vercel.app/?cle=dda13bc0&date=2026-12-05T08:00
+ * Avec &cle=… dans l'adresse, ?date et ?reset marchent aussi en ligne (sur l'appareil qui ouvre ce lien).
+ * Sans la clé, rien ne change : les portes s'ouvrent à leur heure.
+ */
+const TEST_KEY = 'dda13bc0'
+
+/** Vrai quand les paramètres de test (?date, ?reset) sont autorisés. */
+export const TEST_ACCESS =
+  import.meta.env.DEV || new URLSearchParams(window.location.search).get('cle') === TEST_KEY
+
 function readOffset(): number {
-  if (!import.meta.env.DEV) return 0
+  if (!TEST_ACCESS) return 0
   const raw = new URLSearchParams(window.location.search).get('date')
   if (!raw) return 0
   const simulated = new Date(raw.includes('T') ? raw : `${raw}T09:00:00`).getTime()
