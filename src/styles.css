@@ -1503,6 +1503,12 @@ body::before {
   display: block;
 }
 
+/* Les éléments dessinés (jus de cranberry, skyr) : une petite ombre, pour aller avec les emojis. */
+.still__emoji svg {
+  display: block;
+  filter: drop-shadow(0 2px 2px rgba(80, 45, 15, 0.28));
+}
+
 .still__item[data-state='placed'] .still__emoji {
   animation: still-land 0.28s ease-out;
 }
