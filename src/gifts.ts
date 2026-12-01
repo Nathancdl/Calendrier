@@ -49,7 +49,7 @@ export const GIFTS: Gift[] = [
     title: 'Des orangettes de chez Chapon',
     game: 'dip',
     message:
-      'Parce qu’un mois de décembre sans chocolat, ça n’existe pas.\nLes tiennes étaient pour de faux, celles-ci sont bien réelles : elles t’attendent sagement au panier pour ton retour.',
+      'Parce qu’un mois de décembre sans chocolat, ça n’existe pas.\nDes orangettes de chez Chapon t’attendent sagement au panier pour ton retour.',
   },
   {
     day: 3,
