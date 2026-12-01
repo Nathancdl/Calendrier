@@ -7,6 +7,7 @@ import { PenaltyGame } from '../games/PenaltyGame'
 import { PlayerGame } from '../games/PlayerGame'
 import { ScratchGame } from '../games/ScratchGame'
 import { ShellGame } from '../games/ShellGame'
+import { SprayGame } from '../games/SprayGame'
 import { StillGame } from '../games/StillGame'
 import { StoryGame } from '../games/StoryGame'
 import { TreeGame } from '../games/TreeGame'
@@ -72,6 +73,13 @@ const GAMES: Record<GameId, GameInfo> = {
     Component: StillGame,
     wonText: 'C’est servi ♥',
     replayLabel: 'Revoir le plateau',
+  },
+  spray: {
+    title: 'Parfume le panier',
+    rule: 'Un pschitt partout, avant que ça s’évapore.',
+    Component: SprayGame,
+    wonText: 'Ça sent Winnie ♥',
+    replayLabel: 'Reparfumer le panier',
   },
   scratch: { title: 'Gratte pour découvrir', rule: 'Frotte la carte avec ton doigt.', Component: ScratchGame },
   memory: { title: 'Les chaussettes dépareillées', rule: 'Retrouve les six paires.', Component: MemoryGame },

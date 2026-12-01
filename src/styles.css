@@ -1141,7 +1141,8 @@ body::before {
 
 .player__hint,
 .shell__hint,
-.still__hint {
+.still__hint,
+.spray__hint {
   min-height: 1.3em;
   margin: 0;
   font-size: 0.8rem;
@@ -1568,6 +1569,216 @@ body::before {
   background: var(--brick);
   transform-origin: 0 50%;
   animation: still-fill 1.6s linear both;
+}
+
+/* Parfume le panier : un pschitt à chaque toucher */
+
+.spray {
+  position: relative;
+  width: 100%;
+  height: 224px;
+  border-radius: 14px;
+  overflow: hidden;
+  /* Le drap, sous les oreillers. */
+  background: linear-gradient(#fffaf0, #f6ead8);
+  box-shadow: inset 0 0 0 1px rgba(120, 50, 40, 0.14);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+.spray:focus-visible {
+  outline: 2px solid #1a2256;
+  outline-offset: 3px;
+}
+
+/* La tête de lit, en bois. */
+.spray::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 16px;
+  background: linear-gradient(#a06f40, #7c4f27);
+  box-shadow: 0 2px 5px rgba(80, 45, 15, 0.3);
+}
+
+.spray__pillow {
+  position: absolute;
+  top: 27px;
+  width: 40%;
+  height: 54px;
+  border-radius: 17px;
+  background: linear-gradient(#fff, #f0e5d4);
+  box-shadow:
+    inset 0 -5px 9px rgba(120, 80, 40, 0.1),
+    0 3px 6px rgba(120, 80, 40, 0.22);
+}
+
+.spray__pillow--left {
+  left: 7%;
+  rotate: -2deg;
+}
+
+.spray__pillow--right {
+  right: 7%;
+  rotate: 2deg;
+}
+
+/* La même couette rose matelassée que sous le plateau du petit-déjeuner. */
+.spray__duvet {
+  position: absolute;
+  inset: 94px 0 0;
+  border-radius: 20px 20px 0 0;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0 2px, transparent 2px 28px),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.16) 0 2px, transparent 2px 28px),
+    linear-gradient(#f2cbc2, #e0a399);
+  box-shadow: 0 -3px 7px rgba(120, 50, 40, 0.2);
+}
+
+/* Le revers du drap, rabattu sur la couette. */
+.spray__duvet::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 17px;
+  border-radius: 20px 20px 0 0;
+  background: linear-gradient(#fffaf0, #f1e3cd);
+  box-shadow: 0 2px 3px rgba(120, 50, 40, 0.14);
+}
+
+.spray__plush {
+  position: absolute;
+  top: 100px;
+  left: 60%;
+  z-index: 3;
+  font-size: 40px;
+  line-height: 1;
+  rotate: 9deg;
+  filter: drop-shadow(0 3px 3px rgba(80, 45, 15, 0.3));
+}
+
+/* Le parfum déposé : un voile lilas léger, avec une petite étoile qui scintille dans chaque case parfumée. */
+.spray__scent {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.spray__scent span {
+  position: absolute;
+  width: 38%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(176, 142, 255, 0.34) 0%,
+    rgba(196, 160, 255, 0.17) 40%,
+    rgba(196, 160, 255, 0) 68%
+  );
+  translate: -50% -50%;
+  transition: opacity 0.25s;
+}
+
+.spray__scent span::after {
+  content: '✦';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+  text-shadow: 0 0 6px rgba(140, 100, 240, 0.9);
+  translate: -50% -50%;
+  animation: spray-twinkle 1.7s ease-in-out infinite;
+}
+
+/* Les étoiles ne sont ni alignées ni synchronisées. */
+.spray__scent span:nth-child(3n)::after {
+  margin: -9px 0 0 11px;
+  font-size: 10px;
+  animation-delay: -0.6s;
+}
+
+.spray__scent span:nth-child(3n + 1)::after {
+  margin: 8px 0 0 -10px;
+  animation-delay: -1.1s;
+}
+
+.spray__scent span:nth-child(4n + 2)::after {
+  margin: -4px 0 0 -13px;
+  font-size: 16px;
+  animation-delay: -0.3s;
+}
+
+.spray[data-done='true'] .spray__scent {
+  animation: spray-glow 0.8s ease-in-out;
+}
+
+/* Le pschitt : un nuage qui s'ouvre, des gouttelettes qui partent en étoile, et le flacon qui passe. */
+.spray__puff {
+  position: absolute;
+  z-index: 4;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.spray__puff::before {
+  content: '';
+  position: absolute;
+  top: -32px;
+  left: -32px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 68%);
+  animation: spray-mist 0.55s ease-out both;
+}
+
+.spray__puff i {
+  position: absolute;
+  top: -2.5px;
+  left: -2.5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff;
+  rotate: var(--a, 0deg);
+  animation: spray-drop 0.5s ease-out both;
+}
+
+.spray__bottle {
+  position: absolute;
+  top: -8px;
+  left: 6px;
+  width: 34px;
+  height: 41px;
+  rotate: -10deg;
+  transform-origin: 15% 15%;
+  filter: drop-shadow(0 3px 3px rgba(43, 26, 34, 0.3));
+  animation: spray-press 0.6s ease-out both;
+}
+
+/* La jauge « Ça sent Winnie ». */
+.spray__gauge {
+  width: 100%;
+  height: 9px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: rgba(150, 48, 58, 0.15);
+}
+
+.spray__gauge span {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--amber), var(--brick));
+  transition: width 0.25s ease-out;
 }
 
 /* Carte à gratter */
@@ -2532,6 +2743,65 @@ body::before {
   from {
     opacity: 0;
     transform: translateY(-120%);
+  }
+}
+
+@keyframes spray-mist {
+  from {
+    opacity: 0.95;
+    transform: scale(0.25);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes spray-drop {
+  from {
+    opacity: 0.95;
+    transform: translateX(6px);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(36px) scale(0.4);
+  }
+}
+
+@keyframes spray-press {
+  0% {
+    opacity: 0;
+    transform: translate(8px, -8px) scale(0.8);
+  }
+  18% {
+    opacity: 1;
+    transform: none;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(5px, -5px);
+  }
+}
+
+@keyframes spray-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes spray-glow {
+  50% {
+    filter: brightness(1.15) saturate(1.3);
+    transform: scale(1.03);
   }
 }
 

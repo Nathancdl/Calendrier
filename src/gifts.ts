@@ -7,7 +7,8 @@
  * 'dip' tremper des écorces d'orange dans le chocolat ·
  * 'player' le baladeur à molette (ses 24 titres se modifient dans src/games/PlayerGame.tsx) ·
  * 'shell' le bonneteau de Noël (Winnie caché derrière une des trois boules) ·
- * 'still' ne bouge pas (Winnie prépare le plateau tant qu'elle ne touche pas l'écran).
+ * 'still' ne bouge pas (Winnie prépare le plateau tant qu'elle ne touche pas l'écran) ·
+ * 'spray' parfume le panier (un pschitt à chaque toucher, à mettre partout).
  * Les cartes et les questions se modifient dans src/games/ChoiceGame.tsx, les messages dans src/games/StoryGame.tsx.
  */
 export type GameId =
@@ -23,6 +24,7 @@ export type GameId =
   | 'player'
   | 'shell'
   | 'still'
+  | 'spray'
 
 export type Gift = {
   /** Jour de décembre (1 à 24). */
@@ -108,9 +110,12 @@ export const GIFTS: Gift[] = [
   },
   {
     day: 8,
-    emoji: '💆',
-    title: 'Un massage',
-    message: 'Trente minutes, rien que pour toi.\nTu choisis le moment, je m’occupe du reste.',
+    emoji: '🧴',
+    title: 'Un flacon de mon parfum',
+    game: 'spray',
+    // Clin d'œil au 2 novembre (« Ça sent toi zazou dans le panier »), repris dans l'histoire de la porte 1.
+    message:
+      'Tu avais dit que ça sentait moi dans le panier.\nVoici un petit flacon pour en remettre les soirs où je ne suis pas là.',
   },
   {
     day: 9,
