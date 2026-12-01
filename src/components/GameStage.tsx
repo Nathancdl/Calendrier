@@ -6,6 +6,7 @@ import { MemoryGame } from '../games/MemoryGame'
 import { PenaltyGame } from '../games/PenaltyGame'
 import { PlayerGame } from '../games/PlayerGame'
 import { ScratchGame } from '../games/ScratchGame'
+import { ShellGame } from '../games/ShellGame'
 import { StoryGame } from '../games/StoryGame'
 import { TreeGame } from '../games/TreeGame'
 import type { GameProps } from '../games/types'
@@ -57,6 +58,12 @@ const GAMES: Record<GameId, GameInfo> = {
     wonText: 'Bonne écoute ♥',
     celebration: 800,
     replayLabel: 'Rouvrir le baladeur',
+  },
+  shell: {
+    title: 'Où se cache Winnie ?',
+    rule: 'Il se cache derrière une boule. Ne la quitte pas des yeux.',
+    Component: ShellGame,
+    wonText: 'Il est à toi ♥',
   },
   scratch: { title: 'Gratte pour découvrir', rule: 'Frotte la carte avec ton doigt.', Component: ScratchGame },
   memory: { title: 'Les chaussettes dépareillées', rule: 'Retrouve les six paires.', Component: MemoryGame },

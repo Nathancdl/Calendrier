@@ -5,10 +5,22 @@
  * 'flags' red flag ou green flag · 'quiz' le quiz sur vous deux ·
  * 'story' votre histoire rejouée en messages (l'ouverture du calendrier) ·
  * 'dip' tremper des écorces d'orange dans le chocolat ·
- * 'player' le baladeur à molette (ses 24 titres se modifient dans src/games/PlayerGame.tsx).
+ * 'player' le baladeur à molette (ses 24 titres se modifient dans src/games/PlayerGame.tsx) ·
+ * 'shell' le bonneteau de Noël (Winnie caché derrière une des trois boules).
  * Les cartes et les questions se modifient dans src/games/ChoiceGame.tsx, les messages dans src/games/StoryGame.tsx.
  */
-export type GameId = 'scratch' | 'memory' | 'catch' | 'penalty' | 'tree' | 'flags' | 'quiz' | 'story' | 'dip' | 'player'
+export type GameId =
+  | 'scratch'
+  | 'memory'
+  | 'catch'
+  | 'penalty'
+  | 'tree'
+  | 'flags'
+  | 'quiz'
+  | 'story'
+  | 'dip'
+  | 'player'
+  | 'shell'
 
 export type Gift = {
   /** Jour de décembre (1 à 24). */
@@ -64,23 +76,24 @@ export const GIFTS: Gift[] = [
   {
     day: 4,
     emoji: '🍜',
-    title: 'Bon pour un bo bun de retour',
+    title: 'Un bo bun pour ton retour',
     game: 'catch',
     message:
-      'Tu m’as manqué plus que les bo bun, et c’est dire.\nBon pour un bo bun de retour, ce soir ou quand tu auras récupéré.',
+      'Tu m’as manqué plus que les bo bun, et c’est dire.\nOn s’en fait un ce soir, ou quand tu auras récupéré.',
   },
   {
     day: 5,
     emoji: '🎄',
     title: 'Une déco pour le sapin',
+    game: 'shell',
     message:
       'Un petit Winnie à accrocher dans ton sapin.\nOn le pose ensemble, tu me diras où : je ne suis pas un génie de la déco.',
   },
   {
     day: 6,
     emoji: '🥐',
-    title: 'Bon pour un petit-déjeuner au lit',
-    message: 'Ne bouge pas, je m’occupe de tout.\nValable ce week-end, ou quand tu voudras.',
+    title: 'Un petit-déjeuner au lit',
+    message: 'Ne bouge pas, je m’occupe de tout.\nCe week-end, ou quand tu voudras.',
   },
   {
     day: 7,
@@ -93,15 +106,15 @@ export const GIFTS: Gift[] = [
   {
     day: 8,
     emoji: '💆',
-    title: 'Bon pour un massage',
+    title: 'Un massage',
     message: 'Trente minutes, rien que pour toi.\nTu choisis le moment, je m’occupe du reste.',
   },
   {
     day: 9,
     emoji: '📸',
-    title: 'Bon pour un photomaton à deux',
+    title: 'Un photomaton à deux',
     message:
-      'Tu avais raison : on n’a aucune photo correcte de nous deux.\nBon pour une séance photomaton, grimaces autorisées.',
+      'Tu avais raison : on n’a aucune photo correcte de nous deux.\nDirection le photomaton, grimaces autorisées.',
   },
   {
     day: 10,
@@ -116,7 +129,7 @@ export const GIFTS: Gift[] = [
   {
     day: 11,
     emoji: '🍝',
-    title: 'Bon pour un dîner maison',
+    title: 'Un dîner maison',
     message: 'Tu choisis le menu, je cuisine.\nEt je fais même la vaisselle.',
   },
   {
@@ -159,7 +172,7 @@ export const GIFTS: Gift[] = [
   {
     day: 17,
     emoji: '🃏',
-    title: 'Bon joker',
+    title: 'Un joker',
     message: 'Une corvée de ton choix, faite à ta place.\nSans discuter, et avec le sourire.',
   },
   {
@@ -171,7 +184,7 @@ export const GIFTS: Gift[] = [
   {
     day: 19,
     emoji: '⚽',
-    title: 'Bon pour un match du Red Star',
+    title: 'Un match du Red Star',
     game: 'penalty',
     message:
       'Toi, moi, les tribunes de Bauer et une barquette de frites.\nÇa fait trop longtemps que ça me chauffe d’y aller, et c’est avec toi que je veux le faire.',
