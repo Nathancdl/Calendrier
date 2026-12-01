@@ -4,10 +4,11 @@
  * 'tree' le sapin des 24 jours (le final : on y accroche les souvenirs de tout le mois) ·
  * 'flags' red flag ou green flag · 'quiz' le quiz sur vous deux ·
  * 'story' votre histoire rejouée en messages (l'ouverture du calendrier) ·
- * 'dip' tremper des écorces d'orange dans le chocolat.
+ * 'dip' tremper des écorces d'orange dans le chocolat ·
+ * 'player' le baladeur à molette (ses 24 titres se modifient dans src/games/PlayerGame.tsx).
  * Les cartes et les questions se modifient dans src/games/ChoiceGame.tsx, les messages dans src/games/StoryGame.tsx.
  */
-export type GameId = 'scratch' | 'memory' | 'catch' | 'penalty' | 'tree' | 'flags' | 'quiz' | 'story' | 'dip'
+export type GameId = 'scratch' | 'memory' | 'catch' | 'penalty' | 'tree' | 'flags' | 'quiz' | 'story' | 'dip' | 'player'
 
 export type Gift = {
   /** Jour de décembre (1 à 24). */
@@ -45,19 +46,20 @@ export const GIFTS: Gift[] = [
   },
   {
     day: 2,
+    emoji: '🎶',
+    title: 'La playlist des bibs',
+    game: 'player',
+    message:
+      'Vingt-quatre titres, un par porte : ton rap, la pop de l’époque, et pas plus de trois sons boum boum, promis.\nÀ écouter fort ou tout bas, comme tu veux.',
+    link: { label: 'Écouter', url: 'https://open.spotify.com/playlist/1Ne1yqDtHNGLvzETvuqnCI' },
+  },
+  {
+    day: 3,
     emoji: '🍊',
     title: 'Des orangettes de chez Chapon',
     game: 'dip',
     message:
       'Parce qu’un mois de décembre sans chocolat, ça n’existe pas.\nDes orangettes de chez Chapon t’attendent sagement au panier pour ton retour.',
-  },
-  {
-    day: 3,
-    emoji: '🎶',
-    title: 'Une playlist rien que pour toi',
-    message: 'Des chansons qui me font penser à toi.\nÀ écouter fort ou tout bas, comme tu veux.',
-    // ✏️ Colle le lien de ta playlist puis retire les deux barres :
-    // link: { label: 'Écouter', url: 'https://…' },
   },
   {
     day: 4,

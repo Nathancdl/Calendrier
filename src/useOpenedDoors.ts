@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
 import { YEAR } from './config'
+import { TEST_ACCESS } from './time'
 
 const DOORS_KEY = `calendrier-avent-${YEAR}`
 const GAMES_KEY = `${DOORS_KEY}-jeux`
 
-// En développement, ?reset referme toutes les portes et remet les mini-jeux à zéro.
-if (import.meta.env.DEV && new URLSearchParams(window.location.search).has('reset')) {
+// En développement (ou avec la clé de test temporaire), ?reset referme toutes les portes et remet les mini-jeux à zéro.
+if (TEST_ACCESS && new URLSearchParams(window.location.search).has('reset')) {
   try {
     localStorage.removeItem(DOORS_KEY)
     localStorage.removeItem(GAMES_KEY)

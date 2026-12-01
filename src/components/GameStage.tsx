@@ -4,6 +4,7 @@ import { FlagsGame, QuizGame } from '../games/ChoiceGame'
 import { DipGame } from '../games/DipGame'
 import { MemoryGame } from '../games/MemoryGame'
 import { PenaltyGame } from '../games/PenaltyGame'
+import { PlayerGame } from '../games/PlayerGame'
 import { ScratchGame } from '../games/ScratchGame'
 import { StoryGame } from '../games/StoryGame'
 import { TreeGame } from '../games/TreeGame'
@@ -19,8 +20,10 @@ type GameInfo = {
   wonText?: string
   /** Temps laissé pour savourer avant d'afficher le mot, en millisecondes. */
   celebration?: number
-  /** Si présent, le mot du cadeau propose de revenir au jeu avec ce libellé. */
+  /** Libellé du lien « revenir au jeu » affiché sous le mot du cadeau (« Rejouer » par défaut). */
   replayLabel?: string
+  /** Vrai pour ce qui se relit plutôt que de se rejouer : au retour, tout est affiché d'un coup. */
+  reread?: boolean
 }
 
 const GAMES: Record<GameId, GameInfo> = {
@@ -32,6 +35,7 @@ const GAMES: Record<GameId, GameInfo> = {
     // Elle vient de toucher « Ouvrir mon cadeau » : le mot arrive presque tout de suite.
     celebration: 700,
     replayLabel: 'Revoir la conversation',
+    reread: true,
   },
   tree: {
     title: 'Le sapin des 24 jours',
@@ -39,11 +43,20 @@ const GAMES: Record<GameId, GameInfo> = {
     Component: TreeGame,
     wonText: 'Joyeux Noël ♥',
     celebration: 2600,
+    replayLabel: 'Refaire le sapin',
   },
   dip: {
     title: 'Trempe les orangettes',
     rule: 'Maintiens pour tremper, relâche au bon moment.',
     Component: DipGame,
+  },
+  player: {
+    title: 'Le baladeur des bibs',
+    rule: 'Fais défiler les 24 titres avec la molette.',
+    Component: PlayerGame,
+    wonText: 'Bonne écoute ♥',
+    celebration: 800,
+    replayLabel: 'Rouvrir le baladeur',
   },
   scratch: { title: 'Gratte pour découvrir', rule: 'Frotte la carte avec ton doigt.', Component: ScratchGame },
   memory: { title: 'Les chaussettes dépareillées', rule: 'Retrouve les six paires.', Component: MemoryGame },
@@ -66,8 +79,8 @@ const SKIP_DELAY = 10_000
 /** Petit temps pour savourer la victoire avant d'afficher le mot. */
 const CELEBRATION = 1100
 
-/** Le libellé du bouton « revoir » d'un jeu, s'il en propose un. */
-export const replayLabelOf = (game: GameId) => GAMES[game].replayLabel
+/** Le libellé du lien qui permet de revenir à un jeu depuis le mot du cadeau. */
+export const replayLabelOf = (game: GameId) => GAMES[game].replayLabel ?? 'Rejouer'
 
 type Props = {
   gift: Gift
@@ -83,7 +96,7 @@ type Props = {
 
 /** Le mini-jeu à réussir avant de découvrir un cadeau. */
 export function GameStage({ gift, game, opened, replay = false, onWon, onContinue }: Props) {
-  const { title, rule, Component, wonText = 'Gagné ♥', celebration = CELEBRATION } = GAMES[game]
+  const { title, rule, Component, wonText = 'Gagné ♥', celebration = CELEBRATION, reread = false } = GAMES[game]
   const [won, setWon] = useState(false)
   // En relecture, le retour au mot est proposé tout de suite.
   const [canSkip, setCanSkip] = useState(
@@ -118,22 +131,23 @@ export function GameStage({ gift, game, opened, replay = false, onWon, onContinu
   return (
     <div className="game">
       <p className="gift__date">
-        {formatDay(gift.day)} · {replay ? 'à revoir' : 'à toi de jouer'}
+        {formatDay(gift.day)} · {!replay ? 'à toi de jouer' : reread ? 'à revoir' : 'à rejouer'}
       </p>
       <h2 id="gift-title" className="gift__title">
         {title}
       </h2>
-      {!replay && <p className="game__rule">{rule}</p>}
+      {!(replay && reread) && <p className="game__rule">{rule}</p>}
 
       <Component gift={gift} opened={opened} replay={replay} onWin={handleWin} />
 
       <div className="game__footer">
-        {replay ? (
+        {won ? (
+          <p className="game__won">{wonText}</p>
+        ) : replay ? (
+          // Revenue rejouer : elle peut repartir vers le mot quand elle veut, sans avoir à gagner.
           <button type="button" className="button button--outline" data-autofocus onClick={() => finish(0)}>
             Revenir au mot
           </button>
-        ) : won ? (
-          <p className="game__won">{wonText}</p>
         ) : (
           canSkip && (
             <button type="button" className="game__skip" onClick={() => finish(0)}>
