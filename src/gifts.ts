@@ -9,7 +9,8 @@
  * 'shell' le bonneteau de Noël (Winnie caché derrière une des trois boules) ·
  * 'still' ne bouge pas (Winnie prépare le plateau tant qu'elle ne touche pas l'écran) ·
  * 'spray' parfume le panier (un pschitt à chaque toucher, à mettre partout) ·
- * 'photo' la photo correcte (déclencher quand vous souriez tous les deux, les yeux ouverts).
+ * 'photo' la photo correcte (déclencher quand vous souriez tous les deux, les yeux ouverts) ·
+ * 'route' le plan de la journée (ses étapes se modifient dans src/games/RouteGame.tsx).
  * Les cartes et les questions se modifient dans src/games/ChoiceGame.tsx, les messages dans src/games/StoryGame.tsx.
  */
 export type GameId =
@@ -27,6 +28,7 @@ export type GameId =
   | 'still'
   | 'spray'
   | 'photo'
+  | 'route'
 
 export type Gift = {
   /** Jour de décembre (1 à 24). */
@@ -148,7 +150,7 @@ export const GIFTS: Gift[] = [
     day: 12,
     emoji: '🌊',
     title: 'L’océan, puis le marché de Noël',
-    game: 'scratch',
+    game: 'route',
     message:
       'N’oublie pas l’appareil photo jetable en partant : on ira faire développer toutes les photos de la journée des bibs.\nAujourd’hui, je t’emmène voir l’océan sans quitter Paris, à l’Atelier des Lumières.\nEnsuite photomaton, grimaces autorisées, puis marché de Noël : vin chaud obligatoire.\nEt ce soir, on retrouve les copains.',
   },

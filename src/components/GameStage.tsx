@@ -6,6 +6,7 @@ import { MemoryGame } from '../games/MemoryGame'
 import { PenaltyGame } from '../games/PenaltyGame'
 import { PhotoGame } from '../games/PhotoGame'
 import { PlayerGame } from '../games/PlayerGame'
+import { RouteGame } from '../games/RouteGame'
 import { ScratchGame } from '../games/ScratchGame'
 import { ShellGame } from '../games/ShellGame'
 import { SprayGame } from '../games/SprayGame'
@@ -88,6 +89,14 @@ const GAMES: Record<GameId, GameInfo> = {
     Component: PhotoGame,
     wonText: 'Enfin une photo correcte ♥',
     replayLabel: 'Refaire des photos',
+  },
+  route: {
+    title: 'La journée des bibs',
+    rule: 'Touche chaque étape pour découvrir le programme.',
+    Component: RouteGame,
+    wonText: 'Belle journée, bibs ♥',
+    replayLabel: 'Revoir le programme',
+    reread: true,
   },
   scratch: { title: 'Gratte pour découvrir', rule: 'Frotte la carte avec ton doigt.', Component: ScratchGame },
   memory: { title: 'Les chaussettes dépareillées', rule: 'Retrouve les six paires.', Component: MemoryGame },
