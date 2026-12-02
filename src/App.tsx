@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Countdown, NextDoorTimer } from './components/Countdown'
 import { Door, type DoorState } from './components/Door'
 import { GiftDialog } from './components/GiftDialog'
 import { Snow } from './components/Snow'
 import { CALENDAR_NAME, FOOTER, RECIPIENT, YEAR } from './config'
 import { GIFTS, type Gift } from './gifts'
-import { DAYS, formatDay, unlockTime, unlockedCount, useNow } from './time'
+import { DAYS, formatDay, pastCount, unlockTime, unlockedCount, useNow } from './time'
 import { useOpenedDoors, usePlayedGames } from './useOpenedDoors'
 
 const giftsByDay = new Map(GIFTS.map((gift) => [gift.day, gift]))
@@ -19,7 +19,17 @@ type Toast = { id: number; text: string }
 export default function App() {
   const now = useNow()
   const unlocked = unlockedCount(now)
-  const [opened, openDoor] = useOpenedDoors()
+  const past = pastCount(now)
+  /** Les portes qu'elle a ouvertes elle-même, mémorisées sur cet appareil. */
+  const [stored, openDoor] = useOpenedDoors()
+  /**
+   * Les portes affichées ouvertes : celles des jours passés, d'office (même si la mémoire de l'appareil
+   * a été perdue ou qu'elle change de navigateur), plus celles qu'elle a ouvertes elle-même.
+   */
+  const opened = useMemo<ReadonlySet<number>>(
+    () => new Set([...DAYS.filter((day) => day <= past), ...stored]),
+    [past, stored],
+  )
   const [playedGames, markGamePlayed] = usePlayedGames()
   const [activeDay, setActiveDay] = useState<number | null>(null)
   const [toast, setToast] = useState<Toast | null>(null)

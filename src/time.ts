@@ -47,6 +47,13 @@ export const unlockTime = (day: number) => Date.UTC(YEAR, 11, day, day <= LAST_D
 /** Nombre de portes déjà déverrouillées (0 avant le 1er décembre, 24 à partir du 24). */
 export const unlockedCount = (now: number) => DAYS.filter((day) => unlockTime(day) <= now).length
 
+/**
+ * Nombre de portes dont le jour est passé (la porte suivante est déjà déverrouillée).
+ * Celles-là s'affichent ouvertes d'office : le 3 décembre, les portes 1 et 2 ; le 4, les portes 1 à 3 ; etc.
+ * La porte 24 est dans ce cas à partir du 25.
+ */
+export const pastCount = (now: number) => DAYS.filter((day) => unlockTime(day + 1) <= now).length
+
 export const formatDay = (day: number) => (day === 1 ? '1er décembre' : `${day} décembre`)
 
 export function splitDuration(ms: number) {
