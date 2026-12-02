@@ -20,13 +20,30 @@ const flag = (prompt: string, answer: 'red' | 'green' | 'both', reply: string): 
   ],
 })
 
+/*
+ * ✏️ Les cartes, dans l'ordre. Les répliques entre guillemets sont vos vrais messages (vérifiés dans la conversation).
+ * Chez vous, « de droite » veut dire red flag et « de gauche » green flag.
+ */
 const FLAGS: Round[] = [
   flag('Un mec en soquettes', 'red', '« Il avait des soquettes, j’ai mis fin à l’entretien. »'),
   flag('Aller au marché le dimanche', 'green', '« C’est tellement sexy que t’ailles au marché. »'),
+  flag('Être agréable le matin', 'green', '« T’as un greenflag de fou. »'),
   flag('Arriver en retard', 'red', '« C’est hyper de droite. »'),
+  flag('Des chaussures bateau', 'red', '« Tellement de droite. »'),
+  flag('Prendre un petit-déjeuner le matin', 'green', '« Je trouve ça green flag que tu dejeune le matin aussi. »'),
   flag('Du ketchup dans les pâtes', 'red', 'Carton jaune. Même si c’est ta madeleine de Proust.'),
+  flag('Un mec qui mange comme un adulte', 'green', '« God bless. »'),
+  // Red flag à la demande de Nathan : elle, elle a le maillot du Real.
+  flag('Être pour le Barça', 'red', '« J’ai un maillot du Real sympa. »'),
+  flag('Être fan du Red Star', 'green', '« Kiffer un club de Ligue 2, qui plus est du 93, c’est grave de gauche. »'),
+  flag('Ne pas faire pipi sous la douche', 'red', '« C’est grave de droite. »'),
+  flag('Une soquette à un pied, une chaussette haute à l’autre', 'red', '« Jsuis terrifiée. Très très redflag. »'),
   flag('Retenir tout ce que tu dis', 'green', '« Tu retiens tout ce que je dis. »'),
-  flag('Boire son café dans les tasses du week-end', 'red', '« Qui a bu son café dans les tasses du weekend ? »'),
+  flag(
+    'Boire son café de la semaine dans les tasses du week-end',
+    'red',
+    '« Je capte que t’as fait le café dans les bonnes tasses, trop mims. »',
+  ),
   flag('Toi', 'both', 'Ton green flag, c’est d’être un peu red flag.'),
 ]
 
