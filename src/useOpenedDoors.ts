@@ -5,11 +5,13 @@ import { TEST_ACCESS } from './time'
 const DOORS_KEY = `calendrier-avent-${YEAR}`
 const GAMES_KEY = `${DOORS_KEY}-jeux`
 
-// En développement (ou avec la clé de test), ?reset referme toutes les portes et remet les mini-jeux à zéro.
+// En développement (ou avec la clé de test), ?reset referme toutes les portes, remet les mini-jeux à zéro
+// et efface ce que les jeux ont mémorisé (la commande du dîner, par exemple).
 if (TEST_ACCESS && new URLSearchParams(window.location.search).has('reset')) {
   try {
-    localStorage.removeItem(DOORS_KEY)
-    localStorage.removeItem(GAMES_KEY)
+    Object.keys(localStorage)
+      .filter((key) => key.startsWith(DOORS_KEY))
+      .forEach((key) => localStorage.removeItem(key))
   } catch {
     // Stockage indisponible : rien à effacer.
   }

@@ -10,7 +10,9 @@
  * 'still' ne bouge pas (Winnie prépare le plateau tant qu'elle ne touche pas l'écran) ·
  * 'spray' parfume le panier (un pschitt à chaque toucher, à mettre partout) ·
  * 'photo' la photo correcte (déclencher quand vous souriez tous les deux, les yeux ouverts) ·
- * 'route' le plan de la journée (ses étapes se modifient dans src/games/RouteGame.tsx).
+ * 'route' le plan de la journée (ses étapes se modifient dans src/games/RouteGame.tsx) ·
+ * 'menu' la carte du chef (elle compose son dîner ; les plats se modifient dans src/games/MenuGame.tsx) ·
+ * 'recipe' la recette à suivre pas à pas (ses quantités se modifient dans src/games/RecipeGame.tsx).
  * Les cartes et les questions se modifient dans src/games/ChoiceGame.tsx, les messages dans src/games/StoryGame.tsx.
  */
 export type GameId =
@@ -29,6 +31,8 @@ export type GameId =
   | 'spray'
   | 'photo'
   | 'route'
+  | 'menu'
+  | 'recipe'
 
 export type Gift = {
   /** Jour de décembre (1 à 24). */
@@ -144,6 +148,7 @@ export const GIFTS: Gift[] = [
     day: 11,
     emoji: '🍝',
     title: 'Un dîner maison',
+    game: 'menu',
     message: 'Tu choisis le menu, je cuisine.\nEt je fais même la vaisselle.',
   },
   {
@@ -158,6 +163,7 @@ export const GIFTS: Gift[] = [
     day: 13,
     emoji: '🎂',
     title: 'Le gâteau au chocolat d’Adibou',
+    game: 'recipe',
     message:
       'Cet après-midi, on ressort ta recette imprimée de la cuisine d’Adibou.\nTu diriges, je touille, et on se partage le fond du plat.',
   },

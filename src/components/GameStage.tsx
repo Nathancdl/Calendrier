@@ -3,9 +3,11 @@ import { CatchGame } from '../games/CatchGame'
 import { FlagsGame, QuizGame } from '../games/ChoiceGame'
 import { DipGame } from '../games/DipGame'
 import { MemoryGame } from '../games/MemoryGame'
+import { MenuGame } from '../games/MenuGame'
 import { PenaltyGame } from '../games/PenaltyGame'
 import { PhotoGame } from '../games/PhotoGame'
 import { PlayerGame } from '../games/PlayerGame'
+import { RecipeGame } from '../games/RecipeGame'
 import { RouteGame } from '../games/RouteGame'
 import { ScratchGame } from '../games/ScratchGame'
 import { ShellGame } from '../games/ShellGame'
@@ -97,6 +99,21 @@ const GAMES: Record<GameId, GameInfo> = {
     wonText: 'Belle journée, bibs ♥',
     replayLabel: 'Revoir le programme',
     reread: true,
+  },
+  menu: {
+    title: 'La carte du chef Winnie',
+    rule: 'Choisis ton entrée, ton plat et ton dessert.',
+    Component: MenuGame,
+    wonText: 'C’est parti en cuisine ♥',
+    replayLabel: 'Revoir ma commande',
+    reread: true,
+  },
+  recipe: {
+    title: 'La recette, cheffe !',
+    rule: 'Lis la recette et dirige Winnie, étape par étape.',
+    Component: RecipeGame,
+    wonText: 'Bravo cheffe ♥',
+    replayLabel: 'Refaire le gâteau',
   },
   scratch: { title: 'Gratte pour découvrir', rule: 'Frotte la carte avec ton doigt.', Component: ScratchGame },
   memory: { title: 'Les chaussettes dépareillées', rule: 'Retrouve les six paires.', Component: MemoryGame },

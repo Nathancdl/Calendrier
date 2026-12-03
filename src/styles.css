@@ -2211,6 +2211,433 @@ body::before {
   color: #5b4650;
 }
 
+/* La recette, cheffe ! : compter, touiller, enfourner */
+
+.recipe {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.recipe__top {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+  align-items: end;
+}
+
+/* Winnie, en toque. */
+.recipe__chef {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  margin-top: 14px;
+  transform-origin: 50% 90%;
+}
+
+.recipe__chef svg:last-child {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.recipe__toque {
+  position: absolute;
+  bottom: 74%;
+  left: 50%;
+  z-index: 1;
+  width: 32px;
+  translate: -50% 0;
+}
+
+.recipe__chef[data-tone='good'] {
+  animation: recipe-cheer 0.5s ease-out;
+}
+
+.recipe__chef[data-tone='bad'] {
+  animation: still-no 0.5s ease-in-out;
+}
+
+/* Ce que dit Winnie : deux lignes réservées. */
+.recipe__bubble {
+  display: grid;
+  align-items: center;
+  min-height: 46px;
+  margin: 0;
+  padding: 5px 12px;
+  border-radius: 14px 14px 14px 4px;
+  background: #fffaf0;
+  color: #2b1a22;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  box-shadow: inset 0 0 0 1.5px rgba(150, 48, 58, 0.2);
+  animation: bubble-in 0.25s ease-out both;
+}
+
+.recipe__bubble[data-tone='good'] {
+  background: var(--pine);
+  color: #fdf6e8;
+  box-shadow: none;
+}
+
+.recipe__bubble[data-tone='bad'] {
+  background: var(--brick);
+  color: #fdf6e8;
+  box-shadow: none;
+}
+
+.recipe__step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #7a6570;
+}
+
+.recipe__stars {
+  display: flex;
+  gap: 2px;
+  font-size: 1.15rem;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.recipe__stars span {
+  color: rgba(150, 48, 58, 0.22);
+  transition: color 0.3s;
+}
+
+.recipe__stars span[data-on='true'] {
+  color: var(--gold);
+  text-shadow: 0 0 8px rgba(232, 180, 79, 0.7);
+  animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Le plan de travail : la recette épinglée à gauche, le saladier (ou le four) à droite. */
+.recipe__work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(146px, 50%);
+  gap: 10px;
+  align-items: center;
+  padding: 12px 10px;
+  border-radius: 14px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0 1px, transparent 1px 34px),
+    linear-gradient(#d9a868, #c58f4c);
+}
+
+.recipe__card {
+  position: relative;
+  padding: 12px 10px 10px;
+  border-radius: 4px;
+  background: #fffdf6;
+  box-shadow: 0 3px 6px rgba(80, 45, 15, 0.3);
+  rotate: -2deg;
+  text-align: left;
+}
+
+/* La punaise. */
+.recipe__card::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e86a72, var(--brick));
+  box-shadow: 0 2px 2px rgba(43, 26, 34, 0.35);
+}
+
+.recipe__name {
+  margin: 0 0 4px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brick);
+}
+
+.recipe__card ul {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-hand);
+  font-size: 1.12rem;
+  line-height: 1.15;
+  color: #2b1a22;
+}
+
+.recipe__card li {
+  padding: 0 4px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.recipe__card li[data-state='current'] {
+  background: rgba(255, 207, 122, 0.75);
+}
+
+.recipe__card li[data-state='done'] {
+  color: #7a9a86;
+  text-decoration: line-through;
+}
+
+/* Le saladier, vu de dessus. */
+.recipe__bowl {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 46%, #fffaf0 0 60%, #f2e3cb 61% 68%, #e3ccaa 69% 100%);
+  box-shadow:
+    inset 0 -5px 9px rgba(120, 80, 40, 0.2),
+    0 6px 10px rgba(80, 45, 15, 0.35);
+  touch-action: none;
+}
+
+.recipe[data-phase='stir'] .recipe__bowl {
+  cursor: grab;
+}
+
+.recipe__bowl:focus-visible {
+  outline: 2px solid #1a2256;
+  outline-offset: 3px;
+}
+
+.recipe__pieces,
+.recipe__batter {
+  position: absolute;
+  inset: 13%;
+  border-radius: 50%;
+}
+
+/* Les ingrédients, tant que ce n'est pas mélangé. */
+.recipe__pieces {
+  overflow: hidden;
+  opacity: calc(1 - var(--mix, 0));
+}
+
+/* La pâte : elle apparaît à mesure qu'on touille, et tourne avec la cuillère. */
+.recipe__batter {
+  background: conic-gradient(from var(--spoon, 0deg), #7a4827, #4c2a14 25%, #8a5330 50%, #4c2a14 75%, #7a4827);
+  opacity: var(--mix, 0);
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+.recipe__piece {
+  position: absolute;
+  display: block;
+  translate: -50% -50%;
+  animation: recipe-drop 0.3s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+.recipe__piece[data-kind='chocolat'] {
+  width: 17px;
+  height: 17px;
+  border-radius: 3px;
+  background: #5a3219;
+  box-shadow: inset 0 0 0 2px #7a4827;
+}
+
+.recipe__piece[data-kind='beurre'] {
+  width: 19px;
+  height: 13px;
+  border-radius: 3px;
+  background: #f6d55c;
+  box-shadow: inset 0 -3px 0 rgba(190, 140, 20, 0.35);
+}
+
+.recipe__piece[data-kind='sucre'] {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 1px #d9cfc0,
+    0 1px 2px rgba(80, 45, 15, 0.25);
+}
+
+.recipe__piece[data-kind='oeuf'] {
+  width: 22px;
+  height: 19px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #f7b733 0 34%, #fff 36% 100%);
+  box-shadow: 0 1px 2px rgba(80, 45, 15, 0.25);
+}
+
+.recipe__piece[data-kind='farine'] {
+  width: 24px;
+  height: 17px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 45% 40%, #fff, #f1e7d6);
+  box-shadow: 0 1px 2px rgba(80, 45, 15, 0.25);
+}
+
+/* La cuillère en bois, qui suit le doigt autour du saladier. */
+.recipe__spoon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  rotate: var(--spoon, 0deg);
+  pointer-events: none;
+}
+
+.recipe__spoon::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 14px;
+  width: 78px;
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(#e2b577, #c08a45);
+  box-shadow: 0 2px 3px rgba(43, 26, 34, 0.3);
+}
+
+.recipe__spoon::after {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: 4px;
+  width: 30px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(#e9c088, #c08a45);
+  box-shadow: 0 2px 3px rgba(43, 26, 34, 0.3);
+}
+
+.recipe__oven {
+  display: block;
+  justify-self: center;
+  width: 100%;
+  filter: drop-shadow(0 6px 8px rgba(80, 45, 15, 0.35));
+}
+
+.recipe__heat {
+  opacity: 0.55;
+  animation: recipe-heat 0.9s ease-in-out infinite alternate;
+}
+
+.recipe__oven[data-done='true'] .recipe__heat {
+  opacity: 0.2;
+  animation: none;
+}
+
+/* Le gâteau gonfle pendant la cuisson. */
+.recipe__cake {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: recipe-rise 2.6s ease-out both;
+}
+
+.recipe__controls {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+  align-items: center;
+  min-height: 46px;
+}
+
+.recipe__add,
+.recipe__ok {
+  min-height: 46px;
+  border: 0;
+  border-radius: 12px;
+  font: 700 0.98rem var(--font-body);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.recipe__add {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  background: #1a2256;
+  color: #fbeedd;
+}
+
+.recipe__add:active {
+  transform: scale(0.97);
+}
+
+/* Dans le bouton, le morceau est posé à plat, sans tomber. */
+.recipe__add .recipe__piece {
+  position: static;
+  translate: none;
+  animation: none;
+}
+
+.recipe__amount {
+  min-width: 62px;
+  padding: 0 4px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: #2b1a22;
+}
+
+.recipe__ok {
+  padding: 0 14px;
+  background: var(--pine);
+  color: #fbeedd;
+}
+
+.recipe__add:focus-visible,
+.recipe__ok:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.recipe__tip {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 6px;
+  justify-items: center;
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #7a6570;
+}
+
+.recipe__gauge {
+  width: min(100%, 220px);
+  height: 7px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(150, 48, 58, 0.15);
+}
+
+.recipe__gauge span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #c58f4c, #5a3219);
+}
+
+.recipe__bake {
+  grid-column: 1 / -1;
+  justify-self: center;
+  animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
 /* Carte à gratter */
 
 .scratch {
@@ -2611,6 +3038,199 @@ body::before {
   color: var(--brick);
 }
 
+/* La carte du chef : les trois rubriques reprennent les cartes à choix, puis vient le ticket de commande */
+
+.menu__course {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brick);
+}
+
+.choice[data-variant='menu'] .choice__card {
+  align-content: center;
+  min-height: 84px;
+  padding: 22px 16px 14px;
+}
+
+/* Quatre choix empilés : un peu plus serrés, pour tenir sur un petit téléphone. */
+.choice[data-variant='menu'] {
+  gap: 8px;
+}
+
+.choice[data-variant='menu'] .choice__options {
+  gap: 6px;
+}
+
+.choice[data-variant='menu'] .choice__option,
+.choice[data-variant='menu'] .menu__input,
+.choice[data-variant='menu'] .menu__ok {
+  min-height: 42px;
+}
+
+.choice[data-variant='menu'] .choice__reply {
+  min-height: 2.3em;
+  font-size: 1.2rem;
+}
+
+/* « Autre choix… » : un bouton plus discret, qui devient un champ à remplir. */
+.menu__other-toggle {
+  background: transparent;
+  color: #1a2256;
+  box-shadow: inset 0 0 0 1.5px rgba(26, 34, 86, 0.45);
+}
+
+.menu__other {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.menu__input {
+  min-width: 0;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: #fffaf0;
+  color: #2b1a22;
+  /* 16 px au moins : en dessous, l'iPhone zoome sur le champ. */
+  font: 500 1rem var(--font-body);
+  box-shadow: inset 0 0 0 1.5px rgba(26, 34, 86, 0.45);
+}
+
+.menu__input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.menu__ok {
+  min-width: 58px;
+  min-height: 46px;
+  border: 0;
+  border-radius: 12px;
+  background: #1a2256;
+  color: #fbeedd;
+  font: 700 0.98rem var(--font-body);
+  cursor: pointer;
+}
+
+.menu__ok:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.menu {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  width: 100%;
+}
+
+/* Le ticket : du papier blanc, une police de caisse, le bas dentelé. */
+.menu__ticket {
+  position: relative;
+  width: min(100%, 272px);
+  padding: 16px 18px 14px;
+  background: #fff;
+  color: #2b1a22;
+  font-family: ui-monospace, 'SF Mono', Menlo, 'Courier New', monospace;
+  filter: drop-shadow(0 5px 8px rgba(43, 26, 34, 0.2));
+  animation: note-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.menu__ticket::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 7px;
+  background:
+    linear-gradient(135deg, #fff 50%, transparent 50%) 0 0 / 14px 7px repeat-x,
+    linear-gradient(225deg, #fff 50%, transparent 50%) 0 0 / 14px 7px repeat-x;
+}
+
+.menu__head {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.menu__sub {
+  margin: 2px 0 0;
+  font-size: 0.72rem;
+  color: #7a6570;
+}
+
+.menu__lines {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 12px 0;
+  border-block: 1.5px dashed rgba(43, 26, 34, 0.35);
+  text-align: left;
+}
+
+.menu__lines dt {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brick);
+}
+
+.menu__lines dd {
+  margin: 1px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.menu__status {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #7a6570;
+  text-wrap: balance;
+}
+
+.menu__status[data-sent='true'] {
+  color: var(--pine);
+  animation: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.menu__actions {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  width: 100%;
+}
+
+.menu__actions .button {
+  width: min(100%, 272px);
+  padding: 0 16px;
+}
+
+.menu__change {
+  padding: 6px 12px;
+  border: 0;
+  background: none;
+  color: #7a6570;
+  font: 600 0.85rem var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.menu__change:focus-visible {
+  outline: 2px solid #1a2256;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
 /* Le sapin des 24 jours */
 
 /* Sur un écran court, le sapin (ou le fil de messages) se tasse plutôt que de faire
@@ -2737,7 +3357,8 @@ body::before {
 }
 
 /* Une fois le bouton « Ouvrir mon cadeau » affiché, « Passer le jeu » n'a plus de raison d'être. */
-.game:has(.story__open) .game__skip {
+.game:has(.story__open) .game__skip,
+.game:has(.menu__ticket) .game__skip {
   visibility: hidden;
 }
 
@@ -3278,6 +3899,34 @@ body::before {
 @keyframes route-hop {
   to {
     transform: translateY(-4px);
+  }
+}
+
+@keyframes recipe-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-26px) scale(1.3);
+  }
+}
+
+@keyframes recipe-cheer {
+  40% {
+    transform: translateY(-6px) rotate(-6deg);
+  }
+  70% {
+    transform: translateY(0) rotate(4deg);
+  }
+}
+
+@keyframes recipe-heat {
+  to {
+    opacity: 0.8;
+  }
+}
+
+@keyframes recipe-rise {
+  from {
+    transform: scaleY(0.3);
   }
 }
 
