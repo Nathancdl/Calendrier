@@ -130,19 +130,18 @@ export const GIFTS: Gift[] = [
     emoji: '📸',
     title: 'Un appareil photo jetable',
     game: 'photo',
-    // À utiliser le samedi 12 (expo, photomaton, marché de Noël, soirée) : le mot ne dévoile pas le programme.
+    // À utiliser le samedi 12 (match du Red Star, marché de Noël, soirée) : le mot ne dévoile pas le programme.
     message:
       'Tu avais raison : on n’a aucune photo correcte de nous deux.\nUn appareil photo jetable pour rattraper ça.\nGarde-le pour samedi 12.',
   },
   {
     day: 10,
-    emoji: '💚',
-    title: 'Tes dix green flags',
-    game: 'flags',
-    mims: true,
-    // Tirés de ce que vous vous êtes écrit : ajuste la liste à ton goût.
-    message:
-      'T’es pleine de vie.\nTes bouclettes.\nTa p’tite tête.\nTon planning de tasses.\nTa mémoire, qui me redébloque des souvenirs.\nTa passion pour le bo bun.\nTes petits plats d’automne.\nTon fou rire quand j’imite Mickey.\nPersonne ne touche à doudou.\nEt le plus beau : ton green flag, c’est d’être un peu red flag.',
+    emoji: '⚽',
+    title: 'Un match du Red Star',
+    game: 'penalty',
+    // Le Red Star, c'est son club à elle. Le match est samedi 12 (Red Star – Grenoble, à Bauer) :
+    // le mot donne la date, la porte 12 donne le reste de la journée.
+    message: 'Toi, moi, les tribunes de Bauer et une barquette de frites.\nJe t’emmène voir ton club samedi 12.',
   },
   {
     day: 11,
@@ -153,11 +152,11 @@ export const GIFTS: Gift[] = [
   },
   {
     day: 12,
-    emoji: '🌊',
-    title: 'L’océan, puis le marché de Noël',
+    emoji: '🏟️',
+    title: 'Bauer, puis le marché de Noël',
     game: 'route',
     message:
-      'N’oublie pas l’appareil photo jetable en partant : on ira faire développer toutes les photos de la journée des bibs.\nAujourd’hui, je t’emmène voir l’océan sans quitter Paris, à l’Atelier des Lumières.\nEnsuite photomaton, grimaces autorisées, puis marché de Noël : vin chaud obligatoire.\nEt ce soir, on retrouve les copains.',
+      'N’oublie pas l’appareil photo jetable en partant.\nAujourd’hui, je t’emmène à Bauer : le match du Red Star, c’est cet après-midi.\nEnsuite marché de Noël : vin chaud obligatoire.\nEt ce soir, on retrouve les copains.\nOn ira faire développer toutes les photos de la journée des bibs un autre jour.',
   },
   {
     day: 13,
@@ -191,9 +190,13 @@ export const GIFTS: Gift[] = [
   },
   {
     day: 17,
-    emoji: '🃏',
-    title: 'Un joker',
-    message: 'Une corvée de ton choix, faite à ta place.\nSans discuter, et avec le sourire.',
+    emoji: '💚',
+    title: 'Tes dix green flags',
+    game: 'flags',
+    mims: true,
+    // Tirés de ce que vous vous êtes écrit : ajuste la liste à ton goût.
+    message:
+      'T’es pleine de vie.\nTes bouclettes.\nTa p’tite tête.\nTon planning de tasses.\nTa mémoire, qui me redébloque des souvenirs.\nTa passion pour le bo bun.\nTes petits plats d’automne.\nTon fou rire quand j’imite Mickey.\nPersonne ne touche à doudou.\nEt le plus beau : ton green flag, c’est d’être un peu red flag.',
   },
   {
     day: 18,
@@ -203,11 +206,9 @@ export const GIFTS: Gift[] = [
   },
   {
     day: 19,
-    emoji: '⚽',
-    title: 'Un match du Red Star',
-    game: 'penalty',
-    message:
-      'Toi, moi, les tribunes de Bauer et une barquette de frites.\nÇa fait trop longtemps que ça me chauffe d’y aller, et c’est avec toi que je veux le faire.',
+    emoji: '🌊',
+    title: 'L’océan à Paris',
+    message: 'Aujourd’hui, je t’emmène voir l’océan sans quitter Paris, à l’Atelier des Lumières.',
   },
   {
     day: 20,

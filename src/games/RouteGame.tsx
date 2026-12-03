@@ -8,68 +8,40 @@ const HEIGHT = 260
 /** Temps de marche entre deux étapes, en millisecondes. */
 const WALK = 950
 
-type Stop = {
+type Step = {
   emoji: string
   title: string
   line: string
   /** Couleur du tour de la pastille une fois l'étape dévoilée. */
   tone: string
-  x: number
-  y: number
-  /** Le chemin qui y mène depuis l'étape précédente. */
-  path: string
 }
+
+/*
+ * ✏️ Les étapes de la journée, dans l'ordre. Pour changer un texte, modifie `title` ou `line` ;
+ * pour changer l'ordre de la journée, déplace la ligne entière (le tracé du plan, lui, ne bouge pas).
+ * Samedi 12 : Red Star – Grenoble à Bauer, annoncé à 14 h, d'où le match en premier.
+ */
+const STEPS: Step[] = [
+  { emoji: '⚽', title: 'Le match du Red Star', line: 'À Bauer, avec une barquette de frites.', tone: '#2f8a52' },
+  { emoji: '🎄', title: 'Le marché de Noël', line: 'Vin chaud obligatoire.', tone: '#96303a' },
+  { emoji: '🥂', title: 'La soirée', line: 'On retrouve les copains.', tone: '#1a2256' },
+  { emoji: '🎞️', title: 'Les photos', line: 'On les fera développer un autre jour.', tone: '#c8922f' },
+]
 
 const START = { x: 34, y: 222 }
 
-/* ✏️ Les étapes de la journée, dans l'ordre. Pour changer un texte, modifie `title` ou `line`. */
-const STOPS: Stop[] = [
-  {
-    emoji: '🌊',
-    title: 'L’océan',
-    line: 'À l’Atelier des Lumières, sans quitter Paris.',
-    tone: '#2b6f8f',
-    x: 112,
-    y: 184,
-    path: 'M34 222C60 186 84 212 112 184',
-  },
-  {
-    emoji: '📸',
-    title: 'Le photomaton',
-    line: 'Grimaces autorisées.',
-    tone: '#96303a',
-    x: 238,
-    y: 206,
-    path: 'M112 184C150 146 200 236 238 206',
-  },
-  {
-    emoji: '🎄',
-    title: 'Le marché de Noël',
-    line: 'Vin chaud obligatoire.',
-    tone: '#1f5244',
-    x: 252,
-    y: 120,
-    path: 'M238 206C280 176 228 152 252 120',
-  },
-  {
-    emoji: '🎞️',
-    title: 'Les photos',
-    line: 'On fait développer toutes celles de la journée.',
-    tone: '#c8922f',
-    x: 140,
-    y: 102,
-    path: 'M252 120C270 86 180 120 140 102',
-  },
-  {
-    emoji: '🥂',
-    title: 'La soirée',
-    line: 'On retrouve les copains.',
-    tone: '#1a2256',
-    x: 56,
-    y: 56,
-    path: 'M140 102C100 84 96 46 56 56',
-  },
+/*
+ * Les emplacements du plan, dans l'ordre du parcours, chacun avec le chemin qui y mène depuis le précédent.
+ * Il en faut autant que d'étapes.
+ */
+const SPOTS = [
+  { x: 120, y: 186, path: 'M34 222C60 186 90 212 120 186' },
+  { x: 244, y: 164, path: 'M120 186C160 150 206 214 244 164' },
+  { x: 150, y: 98, path: 'M244 164C268 116 190 124 150 98' },
+  { x: 58, y: 56, path: 'M150 98C112 76 98 46 58 56' },
 ]
+
+const STOPS = SPOTS.map((spot, index) => ({ ...STEPS[index], ...spot }))
 
 const place = (point: { x: number; y: number }): CSSProperties => ({
   left: `${(point.x / WIDTH) * 100}%`,
@@ -77,7 +49,7 @@ const place = (point: { x: number; y: number }): CSSProperties => ({
 })
 
 /**
- * Le plan de la journée : un chemin et cinq étapes cachées. Elle touche l'étape qui clignote,
+ * Le plan de la journée : un chemin et quatre étapes cachées. Elle touche l'étape qui clignote,
  * vous deux marchez jusqu'à elle et elle se dévoile. Rien à réussir : c'est une façon de découvrir
  * le programme pas à pas. En relecture (depuis le mot), tout est déjà dévoilé.
  */
