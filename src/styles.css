@@ -1143,7 +1143,8 @@ body::before {
 .shell__hint,
 .still__hint,
 .spray__hint,
-.photo__hint {
+.photo__hint,
+.ocean__hint {
   min-height: 1.3em;
   margin: 0;
   font-size: 0.8rem;
@@ -2638,6 +2639,199 @@ body::before {
   animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
+/* Allume l'océan : une salle dans le noir, un rond de lumière, cinq habitants à trouver */
+
+.ocean {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 6 / 5;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #050818;
+  cursor: crosshair;
+  user-select: none;
+  /* Le doigt promène la lumière : il ne doit pas faire défiler la carte. */
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+.ocean:focus-visible {
+  outline: 2px solid #1a2256;
+  outline-offset: 3px;
+}
+
+.ocean__sea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Un habitant : sous le noir tant qu'il est caché, au-dessus (et lumineux) une fois trouvé. */
+.ocean__creature {
+  position: absolute;
+  z-index: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.ocean__creature svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  animation: ocean-bob 3.4s ease-in-out infinite alternate;
+}
+
+.ocean__creature:nth-of-type(2n) svg {
+  animation-duration: 4.1s;
+  animation-delay: -1.3s;
+}
+
+.ocean__creature[data-found='true'] {
+  z-index: 3;
+  filter: drop-shadow(0 0 7px rgba(170, 228, 255, 0.9));
+  animation: ocean-found 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Le noir : transparent au centre du rond de lumière, opaque partout ailleurs. Position et rayon viennent du jeu. */
+.ocean__dark {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    radial-gradient(
+      circle var(--r, 60px) at var(--x, 40%) var(--y, 66%),
+      rgba(214, 240, 255, 0.16) 0%,
+      rgba(214, 240, 255, 0.06) 45%,
+      transparent 62%
+    ),
+    radial-gradient(
+      circle var(--r, 60px) at var(--x, 40%) var(--y, 66%),
+      transparent 0%,
+      transparent 52%,
+      #040716 100%
+    );
+  pointer-events: none;
+  transition: opacity 1.5s ease;
+}
+
+.ocean[data-lit='true'] .ocean__dark {
+  opacity: 0;
+}
+
+/* L'anneau qui se referme pendant que la lumière reste posée sur un habitant. */
+.ocean__ring {
+  position: absolute;
+  z-index: 3;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  rotate: -90deg;
+  pointer-events: none;
+}
+
+.ocean__ring circle {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 290;
+  stroke-dashoffset: 290;
+  animation: ocean-hold 0.45s linear forwards;
+}
+
+/* Le reflet qui indique où chercher. */
+.ocean__glint {
+  position: absolute;
+  z-index: 3;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: #d6f0ff;
+  text-shadow: 0 0 8px rgba(170, 228, 255, 0.9);
+  translate: -50% -50%;
+  pointer-events: none;
+  animation: ocean-glint 1.3s ease-in-out infinite;
+}
+
+/* Le petit doigt d'aide, sous la lumière, jusqu'au premier geste. */
+.ocean__tip {
+  position: absolute;
+  left: 40%;
+  top: 82%;
+  z-index: 4;
+  font-size: 1.7rem;
+  line-height: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  animation: ocean-tip 1.5s ease-in-out infinite alternate;
+}
+
+/* Vous deux : ils montent devant le mur quand la salle s'allume. */
+.ocean__visitors {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  width: 38%;
+  translate: -50% 110%;
+  filter: drop-shadow(0 3px 5px rgba(4, 7, 22, 0.45));
+  pointer-events: none;
+  transition: translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s;
+}
+
+.ocean__visitors svg {
+  display: block;
+  width: 50%;
+  height: auto;
+}
+
+.ocean__visitors svg + svg {
+  margin-left: -5%;
+}
+
+.ocean[data-lit='true'] .ocean__visitors {
+  translate: -50% 4%;
+}
+
+.ocean[data-lit='true'] .ocean__rays {
+  animation: ocean-rays 2.4s ease-in-out infinite alternate;
+}
+
+.ocean[data-lit='true'] .ocean__bubbles {
+  animation: ocean-rise 5s ease-in infinite;
+}
+
+/* Les cinq à trouver : en ombre tant qu'ils sont cachés, en couleur ensuite. */
+.ocean__list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 2px 0 0;
+}
+
+.ocean__list span {
+  display: block;
+  height: 24px;
+  filter: brightness(0);
+  opacity: 0.2;
+}
+
+.ocean__list span svg {
+  display: block;
+  width: auto;
+  height: 100%;
+}
+
+.ocean__list span[data-on='true'] {
+  filter: none;
+  opacity: 1;
+  animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
 /* Carte à gratter */
 
 .scratch {
@@ -3927,6 +4121,58 @@ body::before {
 @keyframes recipe-rise {
   from {
     transform: scaleY(0.3);
+  }
+}
+
+@keyframes ocean-bob {
+  to {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes ocean-found {
+  45% {
+    scale: 1.22;
+  }
+}
+
+@keyframes ocean-hold {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ocean-glint {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 0.5;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.15;
+  }
+}
+
+@keyframes ocean-tip {
+  from {
+    transform: translateX(-9px);
+  }
+  to {
+    transform: translateX(9px);
+  }
+}
+
+@keyframes ocean-rays {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@keyframes ocean-rise {
+  to {
+    transform: translateY(-40px);
+    opacity: 0;
   }
 }
 

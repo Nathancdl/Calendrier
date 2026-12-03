@@ -12,7 +12,8 @@
  * 'photo' la photo correcte (déclencher quand vous souriez tous les deux, les yeux ouverts) ·
  * 'route' le plan de la journée (ses étapes se modifient dans src/games/RouteGame.tsx) ·
  * 'menu' la carte du chef (elle compose son dîner ; les plats se modifient dans src/games/MenuGame.tsx) ·
- * 'recipe' la recette à suivre pas à pas (ses quantités se modifient dans src/games/RecipeGame.tsx).
+ * 'recipe' la recette à suivre pas à pas (ses quantités se modifient dans src/games/RecipeGame.tsx) ·
+ * 'ocean' allume l'océan (une lumière à promener dans le noir pour trouver cinq habitants).
  * Les cartes et les questions se modifient dans src/games/ChoiceGame.tsx, les messages dans src/games/StoryGame.tsx.
  */
 export type GameId =
@@ -33,6 +34,7 @@ export type GameId =
   | 'route'
   | 'menu'
   | 'recipe'
+  | 'ocean'
 
 export type Gift = {
   /** Jour de décembre (1 à 24). */
@@ -208,6 +210,7 @@ export const GIFTS: Gift[] = [
     day: 19,
     emoji: '🌊',
     title: 'L’océan à Paris',
+    game: 'ocean',
     message: 'Aujourd’hui, je t’emmène voir l’océan sans quitter Paris, à l’Atelier des Lumières.',
   },
   {

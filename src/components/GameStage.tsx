@@ -4,6 +4,7 @@ import { FlagsGame, QuizGame } from '../games/ChoiceGame'
 import { DipGame } from '../games/DipGame'
 import { MemoryGame } from '../games/MemoryGame'
 import { MenuGame } from '../games/MenuGame'
+import { OceanGame } from '../games/OceanGame'
 import { PenaltyGame } from '../games/PenaltyGame'
 import { PhotoGame } from '../games/PhotoGame'
 import { PlayerGame } from '../games/PlayerGame'
@@ -114,6 +115,15 @@ const GAMES: Record<GameId, GameInfo> = {
     Component: RecipeGame,
     wonText: 'Bravo cheffe ♥',
     replayLabel: 'Refaire le gâteau',
+  },
+  ocean: {
+    title: 'Allume l’océan',
+    rule: 'Promène la lumière dans le noir et trouve ses cinq habitants.',
+    Component: OceanGame,
+    wonText: 'L’océan est allumé ♥',
+    // Le temps de regarder la salle allumée, vous deux devant.
+    celebration: 2200,
+    replayLabel: 'Rallumer l’océan',
   },
   scratch: { title: 'Gratte pour découvrir', rule: 'Frotte la carte avec ton doigt.', Component: ScratchGame },
   memory: { title: 'Les chaussettes dépareillées', rule: 'Retrouve les six paires.', Component: MemoryGame },
