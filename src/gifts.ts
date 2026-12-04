@@ -99,11 +99,11 @@ export const GIFTS: Gift[] = [
   },
   {
     day: 5,
-    emoji: '🎄',
-    title: 'Une déco pour le sapin',
+    emoji: '🍯',
+    title: 'Une figurine Pop de Winnie',
     game: 'shell',
     message:
-      'Un petit Winnie à accrocher dans ton sapin.\nOn le pose ensemble, tu me diras où : je ne suis pas un génie de la déco.',
+      'Un petit Winnie en figurine Pop.\nOn le pose ensemble, tu me diras où : je ne suis pas un génie de la déco.',
   },
   {
     day: 6,
