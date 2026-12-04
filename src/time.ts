@@ -34,15 +34,11 @@ const offset = readOffset()
 
 export const getNow = () => Date.now() + offset
 
-/** Dernier jour où elle est à Dakar : jusque-là, les portes s'ouvrent à minuit heure de Dakar. */
-const LAST_DAY_IN_DAKAR = 4
-
 /**
- * Instant où la porte s'ouvre : minuit là où elle se trouve ce jour-là, quel que soit le réglage
- * de l'heure sur l'appareil. Du 1er au 4 décembre, minuit à Dakar (même heure que UTC) ;
- * à partir du 5, minuit en France (UTC+1 en décembre, soit 23 h UTC la veille).
+ * Instant où la porte s'ouvre : minuit en France, quel que soit le réglage de l'heure sur l'appareil.
+ * La France est à UTC+1 en décembre : minuit à Paris, c'est 23 h UTC la veille.
  */
-export const unlockTime = (day: number) => Date.UTC(YEAR, 11, day, day <= LAST_DAY_IN_DAKAR ? 0 : -1)
+export const unlockTime = (day: number) => Date.UTC(YEAR, 11, day, -1)
 
 /** Nombre de portes déjà déverrouillées (0 avant le 1er décembre, 24 à partir du 24). */
 export const unlockedCount = (now: number) => DAYS.filter((day) => unlockTime(day) <= now).length

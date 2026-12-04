@@ -99,11 +99,12 @@ export const GIFTS: Gift[] = [
   },
   {
     day: 5,
-    emoji: '🍯',
-    title: 'Une figurine Pop de Winnie',
-    game: 'shell',
+    emoji: '🧴',
+    title: 'Un flacon de mon parfum',
+    game: 'spray',
+    // Clin d'œil au 2 novembre (« Ça sent toi zazou dans le panier »), repris dans l'histoire de la porte 1.
     message:
-      'Un petit Winnie en figurine Pop.\nOn le pose ensemble, tu me diras où : je ne suis pas un génie de la déco.',
+      'Tu avais dit que ça sentait moi dans le panier.\nVoici un petit flacon pour en remettre les soirs où je ne suis pas là.',
   },
   {
     day: 6,
@@ -122,12 +123,11 @@ export const GIFTS: Gift[] = [
   },
   {
     day: 8,
-    emoji: '🧴',
-    title: 'Un flacon de mon parfum',
-    game: 'spray',
-    // Clin d'œil au 2 novembre (« Ça sent toi zazou dans le panier »), repris dans l'histoire de la porte 1.
+    emoji: '🍯',
+    title: 'Une figurine Pop de Winnie',
+    game: 'shell',
     message:
-      'Tu avais dit que ça sentait moi dans le panier.\nVoici un petit flacon pour en remettre les soirs où je ne suis pas là.',
+      'Un petit Winnie en figurine Pop.\nOn le pose ensemble, tu me diras où : je ne suis pas un génie de la déco.',
   },
   {
     day: 9,
