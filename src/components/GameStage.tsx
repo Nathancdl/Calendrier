@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ComponentType } from 'react'
+import { BrunchGame } from '../games/BrunchGame'
 import { CatchGame } from '../games/CatchGame'
 import { FlagsGame, QuizGame } from '../games/ChoiceGame'
 import { DipGame } from '../games/DipGame'
@@ -99,6 +100,14 @@ const GAMES: Record<GameId, GameInfo> = {
     Component: RouteGame,
     wonText: 'Belle journée, bibs ♥',
     replayLabel: 'Revoir le programme',
+    reread: true,
+  },
+  brunch: {
+    title: 'Le giga brunch',
+    rule: 'Coche tout ce qui te fait envie.',
+    Component: BrunchGame,
+    wonText: 'Commande reçue ♥',
+    replayLabel: 'Revoir ma commande',
     reread: true,
   },
   menu: {

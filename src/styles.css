@@ -3425,6 +3425,124 @@ body::before {
   border-radius: 6px;
 }
 
+/* Le giga brunch : une carte à cocher, puis le même ticket de commande que le dîner */
+
+.brunch {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  width: 100%;
+}
+
+.brunch__items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: 100%;
+}
+
+.brunch__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: #fffaf0;
+  color: #2b1a22;
+  font: 600 0.9rem var(--font-body);
+  line-height: 1.15;
+  text-align: left;
+  overflow-wrap: anywhere;
+  box-shadow: inset 0 0 0 1.5px rgba(26, 34, 86, 0.28);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.brunch__item span {
+  flex: none;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* Coché : fond sapin et une coche à droite. */
+.brunch__item[aria-pressed='true'] {
+  background: var(--pine);
+  color: #fbeedd;
+  box-shadow: none;
+}
+
+.brunch__item[aria-pressed='true']::after {
+  content: '✓';
+  margin-left: auto;
+  font-weight: 800;
+  color: var(--amber);
+}
+
+.brunch__item:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* « Autre envie… » : sur toute la largeur, plus discret, et qui devient un champ à remplir. */
+.brunch__other-toggle {
+  grid-column: 1 / -1;
+  justify-content: center;
+  background: transparent;
+  color: #1a2256;
+  box-shadow: inset 0 0 0 1.5px rgba(26, 34, 86, 0.45);
+}
+
+.brunch .menu__other {
+  grid-column: 1 / -1;
+}
+
+.brunch .menu__input,
+.brunch .menu__ok {
+  min-height: 44px;
+}
+
+.brunch__count {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #7a6570;
+}
+
+.brunch .button {
+  width: min(100%, 272px);
+}
+
+.brunch .button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Les lignes du ticket : une envie par ligne. */
+.brunch__lines {
+  display: grid;
+  gap: 3px;
+  margin: 12px 0;
+  padding: 12px 0;
+  border-block: 1.5px dashed rgba(43, 26, 34, 0.35);
+  list-style: none;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.brunch__lines li::before {
+  content: '– ';
+  color: var(--brick);
+}
+
 /* Le sapin des 24 jours */
 
 /* Sur un écran court, le sapin (ou le fil de messages) se tasse plutôt que de faire

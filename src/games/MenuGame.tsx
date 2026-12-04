@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { YEAR } from '../config'
+import { ORDER_STATUS, sendOrder, type Sent } from './order'
 import type { GameProps } from './types'
 
 type Dish = {
@@ -67,15 +68,6 @@ const messageOf = (order: string[]) =>
     '\n',
   )
 
-type Sent = 'no' | 'shared' | 'copied' | 'failed'
-
-const STATUS: Record<Sent, string> = {
-  no: 'Envoie-la-moi, que je fasse les courses.',
-  shared: 'Commande partie. Je file faire les courses.',
-  copied: 'Commande copiée : colle-la dans notre conversation.',
-  failed: 'Envoie-moi une capture d’écran de ta commande.',
-}
-
 /**
  * « Tu choisis le menu, je cuisine » : elle compose son dîner, une rubrique après l'autre, parmi trois
  * propositions ou avec un choix libre. À la fin, un ticket de commande qu'elle envoie par message
@@ -128,23 +120,8 @@ export function MenuGame({ replay = false, onWin }: GameProps) {
   }
 
   const send = async () => {
-    const message = messageOf(picks)
-    try {
-      if (typeof navigator.share === 'function') {
-        await navigator.share({ text: message })
-        setSent('shared')
-        return
-      }
-    } catch (error) {
-      // Elle a refermé le partage sans envoyer : on ne change rien.
-      if (error instanceof DOMException && error.name === 'AbortError') return
-    }
-    try {
-      await navigator.clipboard.writeText(message)
-      setSent('copied')
-    } catch {
-      setSent('failed')
-    }
+    const result = await sendOrder(messageOf(picks))
+    if (result) setSent(result)
   }
 
   if (step >= COURSES.length) {
@@ -165,7 +142,7 @@ export function MenuGame({ replay = false, onWin }: GameProps) {
         </div>
 
         <p className="menu__status" key={sent} data-sent={sent !== 'no'} aria-live="polite">
-          {STATUS[sent]}
+          {ORDER_STATUS[sent]}
         </p>
 
         <div className="menu__actions">

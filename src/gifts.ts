@@ -13,7 +13,8 @@
  * 'route' le plan de la journée (ses étapes se modifient dans src/games/RouteGame.tsx) ·
  * 'menu' la carte du chef (elle compose son dîner ; les plats se modifient dans src/games/MenuGame.tsx) ·
  * 'recipe' la recette à suivre pas à pas (ses quantités se modifient dans src/games/RecipeGame.tsx) ·
- * 'ocean' allume l'océan (une lumière à promener dans le noir pour trouver cinq habitants).
+ * 'ocean' allume l'océan (une lumière à promener dans le noir pour trouver cinq habitants) ·
+ * 'brunch' la carte du brunch (elle coche ses envies ; elles se modifient dans src/games/BrunchGame.tsx).
  * Les cartes et les questions se modifient dans src/games/ChoiceGame.tsx, les messages dans src/games/StoryGame.tsx.
  */
 export type GameId =
@@ -35,6 +36,7 @@ export type GameId =
   | 'menu'
   | 'recipe'
   | 'ocean'
+  | 'brunch'
 
 export type Gift = {
   /** Jour de décembre (1 à 24). */
@@ -105,10 +107,10 @@ export const GIFTS: Gift[] = [
   },
   {
     day: 6,
-    emoji: '🥐',
-    title: 'Un petit-déjeuner au lit',
-    game: 'still',
-    message: 'Ne bouge pas, je m’occupe de tout.\nCe week-end, ou quand tu voudras.',
+    emoji: '💐',
+    title: 'Un giga brunch et des fleurs',
+    game: 'brunch',
+    message: 'Tu fais ta liste, je m’occupe de tout.\nEt je reviens avec des fleurs.',
   },
   {
     day: 7,
