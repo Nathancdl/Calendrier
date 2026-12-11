@@ -14,7 +14,8 @@
  * 'menu' la carte du chef (elle compose son dîner ; les plats se modifient dans src/games/MenuGame.tsx) ·
  * 'recipe' la recette à suivre pas à pas (ses quantités se modifient dans src/games/RecipeGame.tsx) ·
  * 'ocean' allume l'océan (une lumière à promener dans le noir pour trouver cinq habitants) ·
- * 'brunch' la carte du brunch (elle coche ses envies ; elles se modifient dans src/games/BrunchGame.tsx).
+ * 'brunch' la carte du brunch (elle coche ses envies ; elles se modifient dans src/games/BrunchGame.tsx) ·
+ * 'culprit' qui a fait le coup (trois suspects, trois indices ; ils se modifient dans src/games/CulpritGame.tsx).
  * Les cartes et les questions se modifient dans src/games/ChoiceGame.tsx, les messages dans src/games/StoryGame.tsx.
  */
 export type GameId =
@@ -37,6 +38,7 @@ export type GameId =
   | 'recipe'
   | 'ocean'
   | 'brunch'
+  | 'culprit'
 
 export type Gift = {
   /** Jour de décembre (1 à 24). */
@@ -164,17 +166,18 @@ export const GIFTS: Gift[] = [
   },
   {
     day: 13,
+    emoji: '📖',
+    title: 'Un roman noir choisi pour toi',
+    game: 'culprit',
+    message: 'Pour tes soirées thé et pilou pilou.\nJe l’ai choisi en pensant à toi : regarde bien la première page.',
+  },
+  {
+    day: 14,
     emoji: '🎂',
     title: 'Le gâteau au chocolat d’Adibou',
     game: 'recipe',
     message:
-      'Cet après-midi, on ressort ta recette imprimée de la cuisine d’Adibou.\nTu diriges, je touille, et on se partage le fond du plat.',
-  },
-  {
-    day: 14,
-    emoji: '📖',
-    title: 'Un roman noir choisi pour toi',
-    message: 'Pour tes soirées thé et pilou pilou.\nJe l’ai choisi en pensant à toi : regarde bien la première page.',
+      'Ce soir, on ressort ta recette imprimée de la cuisine d’Adibou.\nTu diriges, je touille, et on se partage le fond du plat.',
   },
   {
     day: 15,

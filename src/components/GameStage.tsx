@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type ComponentType } from 're
 import { BrunchGame } from '../games/BrunchGame'
 import { CatchGame } from '../games/CatchGame'
 import { FlagsGame, QuizGame } from '../games/ChoiceGame'
+import { CulpritGame } from '../games/CulpritGame'
 import { DipGame } from '../games/DipGame'
 import { MemoryGame } from '../games/MemoryGame'
 import { MenuGame } from '../games/MenuGame'
@@ -133,6 +134,15 @@ const GAMES: Record<GameId, GameInfo> = {
     // Le temps de regarder la salle allumée, vous deux devant.
     celebration: 2200,
     replayLabel: 'Rallumer l’océan',
+  },
+  culprit: {
+    title: 'Qui a fait le coup ?',
+    rule: 'Examine les indices, puis désigne le coupable.',
+    Component: CulpritGame,
+    wonText: 'Affaire classée ♥',
+    // Le temps de voir le tampon « Coupable » et de lire les aveux.
+    celebration: 1700,
+    replayLabel: 'Rouvrir l’enquête',
   },
   scratch: { title: 'Gratte pour découvrir', rule: 'Frotte la carte avec ton doigt.', Component: ScratchGame },
   memory: { title: 'Les chaussettes dépareillées', rule: 'Retrouve les six paires.', Component: MemoryGame },
