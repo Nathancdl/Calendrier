@@ -15,6 +15,7 @@ import { RouteGame } from '../games/RouteGame'
 import { ScratchGame } from '../games/ScratchGame'
 import { ShellGame } from '../games/ShellGame'
 import { SprayGame } from '../games/SprayGame'
+import { StackGame } from '../games/StackGame'
 import { StillGame } from '../games/StillGame'
 import { StoryGame } from '../games/StoryGame'
 import { TreeGame } from '../games/TreeGame'
@@ -143,6 +144,13 @@ const GAMES: Record<GameId, GameInfo> = {
     // Le temps de voir le tampon « Coupable » et de lire les aveux.
     celebration: 1700,
     replayLabel: 'Rouvrir l’enquête',
+  },
+  stack: {
+    title: 'Le pot tout là-haut',
+    rule: 'Empile cinq caisses pour que Winnie attrape le miel.',
+    Component: StackGame,
+    wonText: 'Le miel est à toi ♥',
+    replayLabel: 'Refaire la pile',
   },
   scratch: { title: 'Gratte pour découvrir', rule: 'Frotte la carte avec ton doigt.', Component: ScratchGame },
   memory: { title: 'Les chaussettes dépareillées', rule: 'Retrouve les six paires.', Component: MemoryGame },

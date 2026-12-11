@@ -15,7 +15,8 @@
  * 'recipe' la recette à suivre pas à pas (ses quantités se modifient dans src/games/RecipeGame.tsx) ·
  * 'ocean' allume l'océan (une lumière à promener dans le noir pour trouver cinq habitants) ·
  * 'brunch' la carte du brunch (elle coche ses envies ; elles se modifient dans src/games/BrunchGame.tsx) ·
- * 'culprit' qui a fait le coup (trois suspects, trois indices ; ils se modifient dans src/games/CulpritGame.tsx).
+ * 'culprit' qui a fait le coup (trois suspects, trois indices ; ils se modifient dans src/games/CulpritGame.tsx) ·
+ * 'stack' le pot tout là-haut (cinq caisses à empiler pour que Winnie attrape le miel).
  * Les cartes et les questions se modifient dans src/games/ChoiceGame.tsx, les messages dans src/games/StoryGame.tsx.
  */
 export type GameId =
@@ -39,6 +40,7 @@ export type GameId =
   | 'ocean'
   | 'brunch'
   | 'culprit'
+  | 'stack'
 
 export type Gift = {
   /** Jour de décembre (1 à 24). */
@@ -173,11 +175,10 @@ export const GIFTS: Gift[] = [
   },
   {
     day: 14,
-    emoji: '🎂',
-    title: 'Le gâteau au chocolat d’Adibou',
-    game: 'recipe',
-    message:
-      'Ce soir, on ressort ta recette imprimée de la cuisine d’Adibou.\nTu diriges, je touille, et on se partage le fond du plat.',
+    emoji: '🐝',
+    title: 'Un pot de miel de Winnie',
+    game: 'stack',
+    message: 'Un pot de miel pour tes thés du soir.\nIl ira bien avec ton roman d’hier.',
   },
   {
     day: 15,

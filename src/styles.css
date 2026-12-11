@@ -1145,7 +1145,8 @@ body::before {
 .spray__hint,
 .photo__hint,
 .ocean__hint,
-.culprit__hint {
+.culprit__hint,
+.stack__hint {
   min-height: 1.3em;
   margin: 0;
   font-size: 0.8rem;
@@ -3804,6 +3805,196 @@ body::before {
   content: '— ';
 }
 
+/* Le pot tout là-haut : une pile de caisses à monter jusqu'à l'étagère.
+   Les mesures sont en cqw (centièmes de la largeur de la scène), comme dans le jeu. */
+
+.stack {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 100 / 86;
+  border-radius: 14px;
+  overflow: hidden;
+  container-type: inline-size;
+  /* Le cellier : un mur brun, éclairé d'en haut. */
+  background:
+    radial-gradient(90% 62% at 28% 0%, rgba(255, 207, 122, 0.24), transparent 70%),
+    radial-gradient(circle at 50% 50%, rgba(255, 217, 143, 0.08) 0 3px, transparent 4px) 0 0 / 26px 26px,
+    linear-gradient(#5d3b2a, #432718);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+.stack:focus-visible {
+  outline: 2px solid #1a2256;
+  outline-offset: 3px;
+}
+
+.stack[aria-disabled='true'] {
+  cursor: default;
+}
+
+.stack__floor {
+  position: absolute;
+  inset: auto 0 0;
+  height: 7cqw;
+  border-top: 0.6cqw solid #1f1009;
+  background: linear-gradient(#321c11, #26140c);
+  box-sizing: border-box;
+}
+
+/* La palette : le pied de la pile. */
+.stack__pallet {
+  position: absolute;
+  left: 43.5cqw;
+  bottom: 5.4cqw;
+  width: 30cqw;
+  height: 1.6cqw;
+  border-radius: 0.5cqw;
+  background: #b98244;
+}
+
+.stack__shelf {
+  position: absolute;
+  right: 0;
+  bottom: 67cqw;
+  width: 33cqw;
+  height: 2.6cqw;
+  border-radius: 1cqw 0 0 1cqw;
+  background: linear-gradient(#c98f49, #a56c2e);
+  box-shadow: 0 1cqw 1.8cqw rgba(0, 0, 0, 0.32);
+}
+
+/* Son équerre. */
+.stack__shelf::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  right: 7cqw;
+  width: 1.4cqw;
+  height: 5.5cqw;
+  border-radius: 0 0 1cqw 1cqw;
+  background: #7b4a1e;
+}
+
+.stack__pot {
+  position: absolute;
+  left: 78cqw;
+  bottom: 68.6cqw;
+  z-index: 4;
+  font-size: 11cqw;
+  line-height: 1;
+  transition:
+    left 0.6s cubic-bezier(0.34, 1.3, 0.64, 1),
+    bottom 0.6s cubic-bezier(0.34, 1.3, 0.64, 1);
+  pointer-events: none;
+}
+
+.stack__crate,
+.stack__ghost {
+  position: absolute;
+  width: 24cqw;
+  height: 10cqw;
+  box-sizing: border-box;
+  border-radius: 1cqw;
+  pointer-events: none;
+}
+
+.stack__ghost {
+  border: 0.6cqw dashed rgba(255, 207, 122, 0.6);
+  background: rgba(255, 207, 122, 0.08);
+}
+
+/* Une caisse en bois : trois planches et un bord plus sombre. */
+.stack__crate {
+  border: 0.7cqw solid #7b4a1e;
+  background:
+    linear-gradient(90deg, transparent 0 32%, #a8692d 32% 34%, transparent 34% 66%, #a8692d 66% 68%, transparent 68%),
+    linear-gradient(#e4b266, #cf9647);
+  box-shadow:
+    inset 0 -1cqw 0 rgba(123, 74, 30, 0.22),
+    0 0.8cqw 1.4cqw rgba(0, 0, 0, 0.3);
+  transform-origin: 50% 100%;
+}
+
+.stack__crate[data-state='sliding'] {
+  z-index: 2;
+  will-change: transform;
+  box-shadow:
+    inset 0 -1cqw 0 rgba(123, 74, 30, 0.22),
+    0 2.4cqw 2.6cqw rgba(0, 0, 0, 0.35);
+}
+
+/* Lâchée : elle tombe de sa hauteur de vol et s'écrase un peu en se posant. */
+.stack__crate[data-state='placed'] {
+  animation: stack-land 0.26s cubic-bezier(0.5, 0, 0.9, 0.6) both;
+}
+
+.stack__crate[data-perfect='true']::after {
+  content: '✦';
+  position: absolute;
+  top: -5cqw;
+  right: -1cqw;
+  color: var(--amber);
+  font-size: 5cqw;
+  line-height: 1;
+  animation: float-up 0.7s ease-out 0.2s forwards;
+}
+
+/* À côté : elle bascule du côté où elle dépasse, et tombe. */
+.stack__crate[data-state='lost'] {
+  z-index: 2;
+  animation: stack-miss 0.65s cubic-bezier(0.5, 0, 1, 0.8) forwards;
+}
+
+.stack__bear {
+  position: absolute;
+  left: 1.5cqw;
+  bottom: 6.4cqw;
+  z-index: 3;
+  width: 17cqw;
+  /* Il attend que la dernière caisse soit posée, puis grimpe. */
+  transition:
+    left 0.8s cubic-bezier(0.45, 0, 0.3, 1) 0.26s,
+    bottom 0.8s cubic-bezier(0.3, 1.35, 0.5, 1) 0.26s;
+  pointer-events: none;
+}
+
+.stack__bear svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.stack__hop[data-cheer='true'] {
+  animation: stack-hop 0.42s ease-out;
+}
+
+.stack__call {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  z-index: 5;
+  margin: 0;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--cream);
+  color: #2b1a22;
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 100;
+  font-weight: 620;
+  font-size: 1.1rem;
+  white-space: nowrap;
+  animation: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  pointer-events: none;
+}
+
+.stack__call[data-good='true'] {
+  background: var(--amber);
+}
+
 /* Le sapin des 24 jours */
 
 /* Sur un écran court, le sapin (ou le fil de messages) se tasse plutôt que de faire
@@ -4592,6 +4783,32 @@ body::before {
   }
   75% {
     transform: translateX(5px) rotate(2deg);
+  }
+}
+
+@keyframes stack-land {
+  from {
+    transform: translate(var(--from, 0), -7cqw);
+  }
+  72% {
+    transform: translate(0, 0) scale(1.05, 0.88);
+  }
+}
+
+@keyframes stack-miss {
+  22% {
+    transform: translate(calc(var(--side) * 1.5cqw), 5cqw) rotate(calc(var(--side) * 10deg));
+    opacity: 1;
+  }
+  to {
+    transform: translate(calc(var(--side) * 10cqw), var(--fall)) rotate(calc(var(--side) * 80deg));
+    opacity: 0;
+  }
+}
+
+@keyframes stack-hop {
+  40% {
+    transform: translateY(-3cqw);
   }
 }
 
