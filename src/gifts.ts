@@ -182,12 +182,13 @@ export const GIFTS: Gift[] = [
   },
   {
     day: 15,
-    emoji: '🌙',
-    title: 'Une histoire du soir',
-    message: 'Tu m’avais écrit « Tu m’as pas lu d’histoire ».\nCe soir, c’est réparé : je te la lis.',
-    // ✏️ Facultatif : si tu enregistres l'histoire, colle le lien de l'audio puis retire les deux barres.
-    // Sans lien, le mot fonctionne quand même : tu la lis en vrai ou au téléphone.
-    // link: { label: 'Écouter', url: 'https://…' },
+    emoji: '💚',
+    title: 'Tes dix green flags',
+    game: 'flags',
+    mims: true,
+    // Tirés de ce que vous vous êtes écrit : ajuste la liste à ton goût.
+    message:
+      'T’es pleine de vie.\nTes bouclettes.\nTa p’tite tête.\nTon planning de tasses.\nTa mémoire, qui me redébloque des souvenirs.\nTa passion pour le bo bun.\nTes petits plats d’automne.\nTon fou rire quand j’imite Mickey.\nPersonne ne touche à doudou.\nEt le plus beau : ton green flag, c’est d’être un peu red flag.',
   },
   {
     day: 16,
@@ -198,13 +199,12 @@ export const GIFTS: Gift[] = [
   },
   {
     day: 17,
-    emoji: '💚',
-    title: 'Tes dix green flags',
-    game: 'flags',
-    mims: true,
-    // Tirés de ce que vous vous êtes écrit : ajuste la liste à ton goût.
-    message:
-      'T’es pleine de vie.\nTes bouclettes.\nTa p’tite tête.\nTon planning de tasses.\nTa mémoire, qui me redébloque des souvenirs.\nTa passion pour le bo bun.\nTes petits plats d’automne.\nTon fou rire quand j’imite Mickey.\nPersonne ne touche à doudou.\nEt le plus beau : ton green flag, c’est d’être un peu red flag.',
+    emoji: '🌙',
+    title: 'Une histoire du soir',
+    message: 'Tu m’avais écrit « Tu m’as pas lu d’histoire ».\nCe soir, c’est réparé : je te la lis.',
+    // ✏️ Facultatif : si tu enregistres l'histoire, colle le lien de l'audio puis retire les deux barres.
+    // Sans lien, le mot fonctionne quand même : tu la lis en vrai ou au téléphone.
+    // link: { label: 'Écouter', url: 'https://…' },
   },
   {
     day: 18,
