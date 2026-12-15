@@ -7,3 +7,4 @@ dist
 # Exports de conversations privées posés à la racine : ne jamais les publier.
 /*.html
 !/index.html
+/imessage_export/

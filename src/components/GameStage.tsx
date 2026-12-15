@@ -6,6 +6,7 @@ import { CulpritGame } from '../games/CulpritGame'
 import { DarkroomGame } from '../games/DarkroomGame'
 import { DicoGame } from '../games/DicoGame'
 import { DipGame } from '../games/DipGame'
+import { GravelGame } from '../games/GravelGame'
 import { MemoryGame } from '../games/MemoryGame'
 import { MenuGame } from '../games/MenuGame'
 import { OceanGame } from '../games/OceanGame'
@@ -20,6 +21,7 @@ import { SprayGame } from '../games/SprayGame'
 import { StackGame } from '../games/StackGame'
 import { StillGame } from '../games/StillGame'
 import { StoryGame } from '../games/StoryGame'
+import { SwipeGame } from '../games/SwipeGame'
 import { TreeGame } from '../games/TreeGame'
 import type { GameProps } from '../games/types'
 import type { GameId, Gift } from '../gifts'
@@ -175,6 +177,22 @@ const GAMES: Record<GameId, GameInfo> = {
     rule: 'Nos vrais messages, un par un. Toi, ou moi ?',
     Component: WhoGame,
     wonText: 'Tu nous connais par cœur ♥',
+  },
+  gravel: {
+    title: 'Les graviers de Bauer',
+    rule: 'Traverse Bauer sans manger les graviers.',
+    Component: GravelGame,
+    wonText: 'Bien arrivée en tribune ♥',
+    // Le temps de voir le tampon et de lire la dernière phrase.
+    celebration: 2400,
+    replayLabel: 'Retraverser Bauer',
+  },
+  swipe: {
+    title: 'De droite ou de gauche ?',
+    rule: 'Fais glisser chaque carte du bon côté.',
+    Component: SwipeGame,
+    wonText: 'C’est sans fin ♥',
+    replayLabel: 'Reclasser les cartes',
   },
   scratch: { title: 'Gratte pour découvrir', rule: 'Frotte la carte avec ton doigt.', Component: ScratchGame },
   memory: { title: 'Les chaussettes dépareillées', rule: 'Retrouve les six paires.', Component: MemoryGame },

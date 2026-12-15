@@ -19,7 +19,9 @@
  * 'stack' le pot tout là-haut (cinq caisses à empiler pour que Winnie attrape le miel) ·
  * 'darkroom' la chambre noire (trois photos à agiter dans le bain ; elles se modifient dans src/games/DarkroomGame.tsx) ·
  * 'dico' le dico des bibs (dix mots à deviner lettre par lettre ; ils se modifient dans src/games/DicoGame.tsx) ·
- * 'who' qui l'a dit (dix-huit répliques, elle ou toi ; elles se modifient dans src/games/ChoiceGame.tsx).
+ * 'who' qui l'a dit (dix-huit répliques, elle ou toi ; elles se modifient dans src/games/ChoiceGame.tsx) ·
+ * 'gravel' les graviers de Bauer (traverser le stade sans tomber ; les phrases se modifient dans src/games/GravelGame.tsx) ·
+ * 'swipe' de droite ou de gauche (seize cartes à faire glisser ; elles se modifient dans src/games/SwipeGame.tsx).
  * Les cartes et les questions se modifient dans src/games/ChoiceGame.tsx, les messages dans src/games/StoryGame.tsx.
  */
 export type GameId =
@@ -47,6 +49,8 @@ export type GameId =
   | 'darkroom'
   | 'dico'
   | 'who'
+  | 'gravel'
+  | 'swipe'
 
 export type Gift = {
   /** Jour de décembre (1 à 24). */
@@ -218,6 +222,7 @@ export const GIFTS: Gift[] = [
     day: 18,
     emoji: '🍷',
     title: 'Apéro et jeu de société',
+    game: 'gravel',
     message: 'Ce soir, c’est apéro et jeu de société à deux.\nJe te préviens, je ne te laisserai pas gagner.',
   },
   {
@@ -239,6 +244,7 @@ export const GIFTS: Gift[] = [
     day: 21,
     emoji: '🧣',
     title: 'De quoi avoir chaud',
+    game: 'swipe',
     message: 'Pour les matins d’hiver où je ne suis pas là pour te réchauffer.\nViens voir ce que c’est.',
   },
   {
