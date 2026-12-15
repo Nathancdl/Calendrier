@@ -581,6 +581,233 @@ body::before {
   color: var(--brick);
 }
 
+/* L'histoire du soir : un petit livre à la place du mot (porte 17). Son texte est dans src/bedtime.ts. */
+
+/* Pas de médaillon au-dessus du livre : la date reprend la marge du haut de la carte. */
+.gift__card[data-book='true'] .gift__date {
+  margin-top: 26px;
+}
+
+.book {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+  container-type: inline-size;
+  perspective: 1100px;
+}
+
+.book__leaf {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 10px;
+  /* Carrée, à la largeur du livre ; elle ne s'allonge que si un texte ne tient vraiment pas. */
+  min-height: calc(100cqw - 6px);
+  /* La place de l'épaisseur des pages, dessinée en ombre à droite et en bas. */
+  margin: 0 6px 6px 0;
+  padding: 16px 18px 26px 26px;
+  border-radius: 5px 14px 14px 5px;
+  box-sizing: border-box;
+  /* Le papier, avec l'ombre de la reliure à gauche. */
+  background:
+    linear-gradient(90deg, rgba(43, 26, 34, 0.16), rgba(43, 26, 34, 0) 9%),
+    #fffaf0;
+  box-shadow:
+    3px 3px 0 #efe3cc,
+    6px 6px 0 #e3d5ba,
+    0 16px 28px rgba(43, 26, 34, 0.22);
+  text-align: left;
+  cursor: pointer;
+  transform-origin: 0 50%;
+  animation: book-turn 0.42s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+.book__leaf[data-forward='false'] {
+  animation-name: book-back;
+}
+
+/* Arrivée au bout : toucher la page ne fait plus rien. */
+.book__leaf[data-last='true'] {
+  cursor: default;
+}
+
+/* La couverture : une toile bleu nuit, un filet doré, la lune. */
+.book__leaf[data-cover='true'] {
+  align-content: center;
+  gap: 6px;
+  padding: 22px 22px 22px 30px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.34) 0 5%, rgba(255, 255, 255, 0.09) 5% 6.5%, transparent 6.5%),
+    radial-gradient(120% 90% at 70% 10%, #2a3478, #1a2256 60%, #141a45);
+  box-shadow:
+    3px 3px 0 #efe3cc,
+    6px 6px 0 #e3d5ba,
+    0 16px 28px rgba(6, 9, 26, 0.35);
+  color: #fbeedd;
+  text-align: center;
+}
+
+.book__leaf[data-cover='true']::after {
+  content: '';
+  position: absolute;
+  inset: 11px 11px 11px 26px;
+  border: 1.5px solid rgba(232, 180, 79, 0.7);
+  border-radius: 3px 8px 8px 3px;
+  pointer-events: none;
+}
+
+.book__moon {
+  font-size: 3rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 14px rgba(255, 217, 143, 0.55));
+}
+
+.book__title {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 100;
+  font-weight: 600;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  color: var(--amber);
+  text-wrap: balance;
+}
+
+.book__subtitle {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.book__author {
+  margin: 6px 0 0;
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.book__open {
+  position: absolute;
+  inset: auto 0 22px;
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+/* Une page : le dessin, le texte, le numéro en bas. */
+.book__art {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  height: 54px;
+}
+
+.book__figure {
+  width: 50px;
+}
+
+.book__figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.book__props {
+  padding-bottom: 4px;
+  font-size: 1.6rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.book__text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 50;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.36;
+  color: #2b1a22;
+  text-wrap: pretty;
+}
+
+/* La lettrine de « Il était une fois ». */
+.book__text[data-first='true']::first-letter {
+  float: left;
+  margin: 4px 3px 0 0;
+  font-size: 2.6em;
+  font-weight: 600;
+  line-height: 0.8;
+  color: var(--brick);
+}
+
+.book__ending {
+  justify-self: end;
+  margin: 2px 0 0;
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--brick);
+}
+
+.book__folio {
+  position: absolute;
+  inset: auto 0 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: #a08f84;
+}
+
+.book__nav {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+}
+
+.book__turn {
+  width: 44px;
+  height: 44px;
+  padding: 0 0 3px;
+  border: 0;
+  border-radius: 50%;
+  background: #1a2256;
+  color: #fbeedd;
+  font: 600 1.6rem / 1 var(--font-body);
+  cursor: pointer;
+  transition: opacity 0.2s;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.book__turn[aria-disabled='true'] {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.book__turn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.book__count {
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #7a6570;
+}
+
 /* Les boutons restent collés en bas de la carte, même quand le mot est long et défile. */
 .gift__actions {
   position: sticky;
@@ -6057,6 +6284,20 @@ body::before {
   }
   80% {
     transform: translateX(-4px) rotate(-1deg);
+  }
+}
+
+@keyframes book-turn {
+  from {
+    opacity: 0;
+    transform: rotateY(-38deg);
+  }
+}
+
+@keyframes book-back {
+  from {
+    opacity: 0;
+    transform: rotateY(24deg);
   }
 }
 

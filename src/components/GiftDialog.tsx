@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { SIGNATURE } from '../config'
 import type { Gift } from '../gifts'
 import { formatDay } from '../time'
+import { Book } from './Book'
 import { GameStage, replayLabelOf } from './GameStage'
 
 type Props = {
@@ -95,18 +96,21 @@ function GiftCard({ gift, startWithGame, openedDays, onGameDone, onDismiss }: Ca
   }
 
   return (
-    <article ref={cardRef} className="gift__card" data-revealed={startWithGame}>
-      <div className="gift__seal" aria-hidden="true">
-        {gift.emoji}
-      </div>
+    <article ref={cardRef} className="gift__card" data-revealed={startWithGame} data-book={Boolean(gift.book)}>
+      {/* Le livre tient lieu de médaillon, de mot et de signature : sa couverture dit tout. */}
+      {!gift.book && (
+        <div className="gift__seal" aria-hidden="true">
+          {gift.emoji}
+        </div>
+      )}
       <p className="gift__date">{formatDay(gift.day)}</p>
       <h2 id="gift-title" className="gift__title">
         {gift.title}
       </h2>
       {gift.mims && <p className="gift__warning">⚠️ attention je vais être mims ⚠️</p>}
-      {gift.message && <p className="gift__message">{gift.message}</p>}
+      {gift.book ? <Book /> : gift.message && <p className="gift__message">{gift.message}</p>}
       {gift.image && <img className="gift__image" src={gift.image} alt="" />}
-      {SIGNATURE && <p className="gift__signature">— {SIGNATURE}</p>}
+      {SIGNATURE && !gift.book && <p className="gift__signature">— {SIGNATURE}</p>}
       <div className="gift__actions">
         {gift.link && (
           <a className="button button--outline" href={gift.link.url} target="_blank" rel="noreferrer">

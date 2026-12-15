@@ -69,6 +69,8 @@ export type Gift = {
   game?: GameId
   /** Pour les mots doux : affiche « ⚠️ attention je vais être mims ⚠️ » juste avant le message. */
   mims?: boolean
+  /** Affiche l'histoire du soir en petit livre à feuilleter, à la place du mot (son texte est dans src/bedtime.ts). */
+  book?: boolean
 }
 
 /*
@@ -213,39 +215,47 @@ export const GIFTS: Gift[] = [
     emoji: '🌙',
     title: 'Une histoire du soir',
     game: 'dico',
-    message: 'Tu m’avais écrit « Tu m’as pas lu d’histoire ».\nCe soir, c’est réparé : je te la lis.',
+    // Pas de mot ici : après le jeu s'ouvre le livre « Le chat et l'ours » (src/bedtime.ts).
+    book: true,
+    message: '',
     // ✏️ Facultatif : si tu enregistres l'histoire, colle le lien de l'audio puis retire les deux barres.
     // Sans lien, le mot fonctionne quand même : tu la lis en vrai ou au téléphone.
     // link: { label: 'Écouter', url: 'https://…' },
   },
   {
     day: 18,
-    emoji: '🍷',
-    title: 'Apéro et jeu de société',
-    game: 'gravel',
-    message: 'Ce soir, c’est apéro et jeu de société à deux.\nJe te préviens, je ne te laisserai pas gagner.',
-  },
-  {
-    day: 19,
     emoji: '🌊',
     title: 'L’océan à Paris',
     game: 'ocean',
-    message: 'Aujourd’hui, je t’emmène voir l’océan sans quitter Paris, à l’Atelier des Lumières.',
+    // ✏️ Le mot ne dit pas quel jour : ajoute « Ce soir, » ou « Demain, » au début selon le jour où vous y allez.
+    message: 'Je t’emmène voir l’océan sans quitter Paris, à l’Atelier des Lumières.',
+  },
+  {
+    day: 19,
+    emoji: '🎟️',
+    title: 'On retourne à Bauer',
+    game: 'gravel',
+    // Le Red Star, c'est son club à elle : elle choisit le match. La deuxième ligne est la moralité du jeu des graviers
+    // (« moralité de l'histoire » est une de vos expressions).
+    message:
+      'Je t’emmène revoir ton club à Bauer\u00a0: tu choisis le match.\nMoralité de l’histoire\u00a0: on ne devient pas experte en foot sans manger quelques graviers.',
   },
   {
     day: 20,
+    emoji: '⚖️',
+    title: 'Le mot de la fin',
+    game: 'swipe',
+    // Pas d'objet derrière cette porte pour l'instant : le mot est la moralité du jeu. Ajoute une ligne si tu offres quelque chose.
+    message:
+      'On ne sera jamais d’accord sur la banane.\nMoralité de l’histoire\u00a0: je vais finir apolitique, et tu diras que c’est de droite.',
+  },
+  {
+    day: 21,
     emoji: '🖼️',
     title: 'Nous deux, avant et maintenant',
     game: 'who',
     message:
       'Nous à 17 ans et nous aujourd’hui, dans le même cadre.\nQuatorze ans n’ont pas suffi.\nViens le chercher.',
-  },
-  {
-    day: 21,
-    emoji: '🧣',
-    title: 'De quoi avoir chaud',
-    game: 'swipe',
-    message: 'Pour les matins d’hiver où je ne suis pas là pour te réchauffer.\nViens voir ce que c’est.',
   },
   {
     day: 22,
