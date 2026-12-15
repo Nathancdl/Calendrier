@@ -3,6 +3,7 @@ import { BrunchGame } from '../games/BrunchGame'
 import { CatchGame } from '../games/CatchGame'
 import { FlagsGame, QuizGame } from '../games/ChoiceGame'
 import { CulpritGame } from '../games/CulpritGame'
+import { DarkroomGame } from '../games/DarkroomGame'
 import { DipGame } from '../games/DipGame'
 import { MemoryGame } from '../games/MemoryGame'
 import { MenuGame } from '../games/MenuGame'
@@ -151,6 +152,15 @@ const GAMES: Record<GameId, GameInfo> = {
     Component: StackGame,
     wonText: 'Le miel est à toi ♥',
     replayLabel: 'Refaire la pile',
+  },
+  darkroom: {
+    title: 'La chambre noire',
+    rule: 'Agite chaque photo dans le bain pour la révéler.',
+    Component: DarkroomGame,
+    wonText: 'C’est dans la boîte ♥',
+    // Le temps de voir les trois photos sous la vraie lumière.
+    celebration: 1900,
+    replayLabel: 'Retourner en chambre noire',
   },
   scratch: { title: 'Gratte pour découvrir', rule: 'Frotte la carte avec ton doigt.', Component: ScratchGame },
   memory: { title: 'Les chaussettes dépareillées', rule: 'Retrouve les six paires.', Component: MemoryGame },

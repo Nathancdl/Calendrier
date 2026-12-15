@@ -16,7 +16,8 @@
  * 'ocean' allume l'océan (une lumière à promener dans le noir pour trouver cinq habitants) ·
  * 'brunch' la carte du brunch (elle coche ses envies ; elles se modifient dans src/games/BrunchGame.tsx) ·
  * 'culprit' qui a fait le coup (trois suspects, trois indices ; ils se modifient dans src/games/CulpritGame.tsx) ·
- * 'stack' le pot tout là-haut (cinq caisses à empiler pour que Winnie attrape le miel).
+ * 'stack' le pot tout là-haut (cinq caisses à empiler pour que Winnie attrape le miel) ·
+ * 'darkroom' la chambre noire (trois photos à agiter dans le bain ; elles se modifient dans src/games/DarkroomGame.tsx).
  * Les cartes et les questions se modifient dans src/games/ChoiceGame.tsx, les messages dans src/games/StoryGame.tsx.
  */
 export type GameId =
@@ -41,6 +42,7 @@ export type GameId =
   | 'brunch'
   | 'culprit'
   | 'stack'
+  | 'darkroom'
 
 export type Gift = {
   /** Jour de décembre (1 à 24). */
@@ -192,10 +194,11 @@ export const GIFTS: Gift[] = [
   },
   {
     day: 16,
-    emoji: '🛁',
-    title: 'Soirée cocooning',
-    game: 'scratch',
-    message: 'Un bain, un masque, un thé.\nCe soir, tu ne t’occupes que de toi.',
+    emoji: '🎞️',
+    title: 'On fait développer le Kodak',
+    game: 'darkroom',
+    // Le jetable de la porte 9, utilisé le samedi 12 : la porte 12 annonçait ce développement « un autre jour ».
+    message: 'Toutes les photos de la journée des bibs, sur papier.\nC’est moi qui offre le développement.',
   },
   {
     day: 17,

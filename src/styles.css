@@ -1146,7 +1146,8 @@ body::before {
 .photo__hint,
 .ocean__hint,
 .culprit__hint,
-.stack__hint {
+.stack__hint,
+.darkroom__hint {
   min-height: 1.3em;
   margin: 0;
   font-size: 0.8rem;
@@ -3995,6 +3996,196 @@ body::before {
   background: var(--amber);
 }
 
+/* La chambre noire : un bac, un fil, et la lampe rouge.
+   Les mesures sont en cqw (centièmes de la largeur de la scène). */
+
+.darkroom {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 100 / 90;
+  border-radius: 14px;
+  overflow: hidden;
+  container-type: inline-size;
+  isolation: isolate;
+  background: linear-gradient(#57525e, #33303b);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+/* La pièce une fois la lumière rallumée. */
+.darkroom::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#f3ead9, #dccfb7);
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.darkroom[data-lit='true']::before {
+  opacity: 1;
+}
+
+/* La lampe rouge teinte tout ce qui est dessous : le blanc du papier devient rouge, comme en vrai. */
+.darkroom__safelight {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: radial-gradient(120% 90% at 50% 0%, #ff7a63, #cf2330);
+  mix-blend-mode: multiply;
+  transition: opacity 0.7s ease;
+  pointer-events: none;
+}
+
+.darkroom[data-lit='true'] .darkroom__safelight {
+  opacity: 0;
+}
+
+.darkroom__line {
+  position: absolute;
+  top: 7cqw;
+  right: -2cqw;
+  left: -2cqw;
+  height: 0.6cqw;
+  border-radius: 1cqw;
+  background: #e6dfd0;
+  box-shadow: 0 0.4cqw 0.8cqw rgba(0, 0, 0, 0.3);
+}
+
+/* Une photo suspendue : trois places sur le fil, chacune un peu de travers. */
+.darkroom__hung {
+  --w: 30cqw;
+  position: absolute;
+  top: 6.4cqw;
+  left: calc(3cqw + var(--slot) * 32cqw);
+  z-index: 2;
+  transform-origin: 50% 0;
+  rotate: calc((var(--slot) - 1) * 2.5deg - 1deg);
+  animation: darkroom-hang 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+/* La pince à linge. */
+.darkroom__hung::before {
+  content: '';
+  position: absolute;
+  top: -2.6cqw;
+  left: 50%;
+  z-index: 1;
+  width: 2.6cqw;
+  height: 5.6cqw;
+  margin-left: -1.3cqw;
+  border-radius: 0.6cqw;
+  background: linear-gradient(90deg, #d9a55b, #b98244);
+  box-shadow: 0 0.4cqw 0.8cqw rgba(0, 0, 0, 0.3);
+}
+
+/* Un tirage : toutes ses mesures suivent sa largeur (--w), dans le bac comme sur le fil. */
+.darkroom__print {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  width: var(--w);
+  aspect-ratio: 4 / 3.3;
+  box-sizing: border-box;
+  padding: calc(var(--w) * 0.045) calc(var(--w) * 0.045) 0;
+  border-radius: calc(var(--w) * 0.015);
+  background: #fbf7ee;
+  box-shadow: 0 1cqw 2.2cqw rgba(0, 0, 0, 0.35);
+}
+
+.darkroom__image {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--tone);
+  /* L'image monte dans le bain : d'abord pâle et grise, puis ses vraies couleurs. */
+  opacity: var(--dev);
+  filter: grayscale(calc(1 - var(--dev))) contrast(calc(0.6 + 0.4 * var(--dev)));
+}
+
+.darkroom__image svg {
+  display: block;
+  width: 36%;
+  height: auto;
+  margin-bottom: -3%;
+}
+
+.darkroom__prop {
+  position: absolute;
+  top: 5%;
+  right: 5%;
+  font-size: calc(var(--w) * 0.13);
+  line-height: 1;
+}
+
+.darkroom__caption {
+  overflow: hidden;
+  font-family: var(--font-hand);
+  font-size: calc(var(--w) * 0.1);
+  line-height: 1.55;
+  color: #44303a;
+  text-align: center;
+  white-space: nowrap;
+  opacity: var(--dev);
+}
+
+/* Le bac de révélateur. */
+.darkroom__tray {
+  position: absolute;
+  right: 9cqw;
+  bottom: 5cqw;
+  left: 9cqw;
+  display: grid;
+  place-items: center;
+  height: 47cqw;
+  box-sizing: border-box;
+  border: 2cqw solid #a9a5b0;
+  border-radius: 3.5cqw;
+  overflow: hidden;
+  background:
+    linear-gradient(115deg, transparent 0 38%, rgba(255, 255, 255, 0.14) 44%, transparent 52%) 0 0 / 200% 100%,
+    #77717f;
+  box-shadow:
+    inset 0 0 0 1cqw rgba(0, 0, 0, 0.22),
+    0 2cqw 3.4cqw rgba(0, 0, 0, 0.42);
+  cursor: grab;
+  /* Le doigt agite la photo : il ne doit pas faire défiler la carte. */
+  touch-action: none;
+}
+
+.darkroom__tray:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.darkroom__tray[aria-disabled='true'] {
+  cursor: default;
+}
+
+/* Le reflet du liquide va et vient tant qu'elle agite. */
+.darkroom__tray[data-moving='true'] {
+  cursor: grabbing;
+  animation: darkroom-slosh 0.7s ease-in-out infinite alternate;
+}
+
+.darkroom__paper {
+  --w: 46cqw;
+  transition: transform 0.3s ease-out;
+}
+
+.darkroom__tray[data-moving='true'] .darkroom__paper {
+  transition: none;
+}
+
+/* Révélée : elle sort du bain et monte vers le fil. */
+.darkroom__paper[data-leaving='true'] {
+  animation: darkroom-lift 0.75s cubic-bezier(0.5, 0, 0.8, 0.4) forwards;
+}
+
 /* Le sapin des 24 jours */
 
 /* Sur un écran court, le sapin (ou le fil de messages) se tasse plutôt que de faire
@@ -4809,6 +5000,36 @@ body::before {
 @keyframes stack-hop {
   40% {
     transform: translateY(-3cqw);
+  }
+}
+
+@keyframes darkroom-slosh {
+  to {
+    background-position:
+      100% 0,
+      0 0;
+  }
+}
+
+@keyframes darkroom-lift {
+  30% {
+    transform: translateY(-3cqw) scale(1.04);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-34cqw) scale(0.66);
+    opacity: 0;
+  }
+}
+
+@keyframes darkroom-hang {
+  from {
+    opacity: 0;
+    transform: translateY(8cqw) rotate(9deg);
+  }
+  55% {
+    opacity: 1;
+    transform: rotate(-5deg);
   }
 }
 
