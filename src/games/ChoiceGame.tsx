@@ -47,6 +47,44 @@ const FLAGS: Round[] = [
   flag('Toi', 'both', 'Ton green flag, c’est d’être un peu red flag.'),
 ]
 
+/* ---------- Qui l'a dit ? ---------- */
+
+/** Une de vos répliques : elle retrouve qui l'a écrite. La date s'affiche avec la bonne réponse. */
+const said = (line: string, by: 'her' | 'him', when: string): Round => ({
+  prompt: `«\u00a0${line}\u00a0»`,
+  options: [
+    { label: '🐱 Moi', right: by === 'her', reply: by === 'her' ? `C’est toi, le ${when}.` : MISS },
+    { label: '🐻 Winnie', right: by === 'him', reply: by === 'him' ? `C’est moi, le ${when}.` : MISS },
+  ],
+})
+
+/*
+ * ✏️ Les répliques, dans l'ordre : vos vrais messages, recopiés tels quels (fautes de frappe comprises),
+ * avec qui les a écrits ('her' = elle, 'him' = toi) et leur date.
+ */
+const WHO: Round[] = [
+  said('Et c’est ok d’ailleurs', 'him', '6 octobre'),
+  said('Du coup mon green flag c’est que jsuis redflag ?', 'her', '11 octobre'),
+  said('J’ai dis mon chat c’était too much', 'him', '5 octobre'),
+  said('Un petit Champomy et au dodo', 'her', '16 octobre'),
+  said('Le comique de repetition c’est pour l’elite 🤣', 'her', '19 octobre'),
+  said('Au moins je t’ai donné un green flag ce qui n’est pas ton cas 😂', 'him', '12 octobre'),
+  // Attribuée à elle à la demande de Nathan (15 décembre) : ne pas la « corriger ».
+  said('D’ailleurs tu es en 3eme ou en seconde ?', 'her', '21 octobre'),
+  said('(C’etait mims mais j’ai oublié de le signaler)', 'her', '13 octobre'),
+  said('On avance sur l’autobahn du kiff', 'him', '23 octobre'),
+  said('Respire on se connait depuis qu’on a 15 ans all good', 'her', '1er octobre'),
+  // Attribuée à toi à la demande de Nathan (15 décembre) : ne pas la « corriger ».
+  said('Est-ce que c’est grave si je te dis que je t’aime ? ❤️', 'him', '26 octobre'),
+  said('Baby la playlist est grave okay la y’a que 3 sons boum boum', 'him', '2 novembre'),
+  said('On se voit dans 12 ans mon amour', 'her', '27 octobre'),
+  said('Bibs on arrete de manger les cremes au lait et à l’amande', 'her', '17 novembre'),
+  said('Bah il était super bon ce gel douche …', 'him', '17 novembre'),
+  said('J’ai un passe droit avec le père Noel, on s’est arrangé autour d’un verre de lait', 'him', '18 novembre'),
+  said('Ça va me manquer zazou mais moins que toi', 'her', '18 novembre'),
+  said('Du moment que je suis avec toi c’est tout ce qui m’importe', 'him', '27 octobre'),
+]
+
 /* ---------- Le quiz sur vous deux ---------- */
 
 const QUIZ: Round[] = [
@@ -92,7 +130,7 @@ const QUIZ: Round[] = [
   },
 ]
 
-type ChoiceProps = { rounds: Round[]; variant: 'flags' | 'quiz'; onWin: () => void }
+type ChoiceProps = { rounds: Round[]; variant: 'flags' | 'quiz' | 'who'; onWin: () => void }
 
 /** Une série de cartes à choix : une mauvaise réponse se retente, la bonne fait passer à la suivante. */
 function ChoiceGame({ rounds, variant, onWin }: ChoiceProps) {
@@ -165,6 +203,11 @@ function ChoiceGame({ rounds, variant, onWin }: ChoiceProps) {
 /** Des situations à classer en red flag ou green flag, avec vos vraies répliques. */
 export function FlagsGame({ onWin }: GameProps) {
   return <ChoiceGame rounds={FLAGS} variant="flags" onWin={onWin} />
+}
+
+/** Vos répliques, une par une : elle dit si c'est elle ou toi qui l'a écrite. */
+export function WhoGame({ onWin }: GameProps) {
+  return <ChoiceGame rounds={WHO} variant="who" onWin={onWin} />
 }
 
 /** Cinq questions sur votre histoire. */

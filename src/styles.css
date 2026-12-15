@@ -1147,7 +1147,8 @@ body::before {
 .ocean__hint,
 .culprit__hint,
 .stack__hint,
-.darkroom__hint {
+.darkroom__hint,
+.dico__hint {
   min-height: 1.3em;
   margin: 0;
   font-size: 0.8rem;
@@ -3176,7 +3177,8 @@ body::before {
   gap: 8px;
 }
 
-.choice[data-variant='flags'] .choice__options {
+.choice[data-variant='flags'] .choice__options,
+.choice[data-variant='who'] .choice__options {
   grid-template-columns: 1fr 1fr;
 }
 
@@ -4184,6 +4186,152 @@ body::before {
 /* Révélée : elle sort du bain et monte vers le fil. */
 .darkroom__paper[data-leaving='true'] {
   animation: darkroom-lift 0.75s cubic-bezier(0.5, 0, 0.8, 0.4) forwards;
+}
+
+/* Le dico des bibs : une page de dictionnaire, un mot caché, et l'alphabet à toucher */
+
+.dico {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+
+.dico__page {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 26px 12px 14px;
+  border: 2px solid #ecd9c0;
+  border-radius: 14px;
+  background: #fff9ef;
+  animation: note-in 0.3s ease both;
+}
+
+.dico__count {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #7a6570;
+}
+
+/* Le mot : une case par lettre, soulignée tant qu'elle n'est pas trouvée. */
+.dico__word {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+}
+
+.dico__slot {
+  display: grid;
+  flex: 0 1 28px;
+  place-items: center;
+  min-width: 0;
+  height: 38px;
+  border-bottom: 3px solid #2b1a22;
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 100;
+  font-weight: 650;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #2b1a22;
+}
+
+.dico__slot[data-shown='true'] {
+  border-bottom-color: transparent;
+  animation: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.dico[data-solved='true'] .dico__slot {
+  color: var(--brick);
+}
+
+.dico__definition {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.3;
+  color: #44303a;
+  text-wrap: balance;
+}
+
+.dico__kind {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--brick);
+}
+
+/* L'alphabet : sept lettres par ligne, de quoi les toucher sans se tromper. */
+.dico__keys {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.dico__key {
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: #1a2256;
+  color: #fbeedd;
+  font: 700 1rem var(--font-body);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Les cinq dernières lettres, centrées sous les autres. */
+.dico__key:nth-child(22) {
+  grid-column-start: 2;
+}
+
+.dico__key[data-state='right'] {
+  background: var(--pine);
+  cursor: default;
+}
+
+.dico__key[data-state='wrong'] {
+  background: #e3d5c0;
+  color: #a08f86;
+  text-decoration: line-through;
+  cursor: default;
+}
+
+.dico__key:focus-visible,
+.dico__help-button:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.dico__hint[data-good='false'] {
+  color: var(--brick);
+}
+
+/* La place du coup de pouce est réservée : la carte ne bouge pas quand il apparaît. */
+.dico__help {
+  display: grid;
+  place-items: center;
+  min-height: 30px;
+}
+
+.dico__help-button {
+  padding: 4px 12px;
+  border: 1.5px solid var(--brick);
+  border-radius: 999px;
+  background: none;
+  color: var(--brick);
+  font: 700 0.82rem var(--font-body);
+  cursor: pointer;
+  animation: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
 /* Le sapin des 24 jours */

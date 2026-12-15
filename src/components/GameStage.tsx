@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState, type ComponentType } from 'react'
 import { BrunchGame } from '../games/BrunchGame'
 import { CatchGame } from '../games/CatchGame'
-import { FlagsGame, QuizGame } from '../games/ChoiceGame'
+import { FlagsGame, QuizGame, WhoGame } from '../games/ChoiceGame'
 import { CulpritGame } from '../games/CulpritGame'
 import { DarkroomGame } from '../games/DarkroomGame'
+import { DicoGame } from '../games/DicoGame'
 import { DipGame } from '../games/DipGame'
 import { MemoryGame } from '../games/MemoryGame'
 import { MenuGame } from '../games/MenuGame'
@@ -161,6 +162,19 @@ const GAMES: Record<GameId, GameInfo> = {
     // Le temps de voir les trois photos sous la vraie lumière.
     celebration: 1900,
     replayLabel: 'Retourner en chambre noire',
+  },
+  dico: {
+    title: 'Le dico des bibs',
+    rule: 'Dix mots de notre langue à deviner, lettre par lettre.',
+    Component: DicoGame,
+    wonText: 'Tu parles bibs couramment ♥',
+    replayLabel: 'Rouvrir le dico',
+  },
+  who: {
+    title: 'Qui l’a dit ?',
+    rule: 'Nos vrais messages, un par un. Toi, ou moi ?',
+    Component: WhoGame,
+    wonText: 'Tu nous connais par cœur ♥',
   },
   scratch: { title: 'Gratte pour découvrir', rule: 'Frotte la carte avec ton doigt.', Component: ScratchGame },
   memory: { title: 'Les chaussettes dépareillées', rule: 'Retrouve les six paires.', Component: MemoryGame },

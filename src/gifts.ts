@@ -17,7 +17,9 @@
  * 'brunch' la carte du brunch (elle coche ses envies ; elles se modifient dans src/games/BrunchGame.tsx) ·
  * 'culprit' qui a fait le coup (trois suspects, trois indices ; ils se modifient dans src/games/CulpritGame.tsx) ·
  * 'stack' le pot tout là-haut (cinq caisses à empiler pour que Winnie attrape le miel) ·
- * 'darkroom' la chambre noire (trois photos à agiter dans le bain ; elles se modifient dans src/games/DarkroomGame.tsx).
+ * 'darkroom' la chambre noire (trois photos à agiter dans le bain ; elles se modifient dans src/games/DarkroomGame.tsx) ·
+ * 'dico' le dico des bibs (dix mots à deviner lettre par lettre ; ils se modifient dans src/games/DicoGame.tsx) ·
+ * 'who' qui l'a dit (dix-huit répliques, elle ou toi ; elles se modifient dans src/games/ChoiceGame.tsx).
  * Les cartes et les questions se modifient dans src/games/ChoiceGame.tsx, les messages dans src/games/StoryGame.tsx.
  */
 export type GameId =
@@ -43,6 +45,8 @@ export type GameId =
   | 'culprit'
   | 'stack'
   | 'darkroom'
+  | 'dico'
+  | 'who'
 
 export type Gift = {
   /** Jour de décembre (1 à 24). */
@@ -204,6 +208,7 @@ export const GIFTS: Gift[] = [
     day: 17,
     emoji: '🌙',
     title: 'Une histoire du soir',
+    game: 'dico',
     message: 'Tu m’avais écrit « Tu m’as pas lu d’histoire ».\nCe soir, c’est réparé : je te la lis.',
     // ✏️ Facultatif : si tu enregistres l'histoire, colle le lien de l'audio puis retire les deux barres.
     // Sans lien, le mot fonctionne quand même : tu la lis en vrai ou au téléphone.
@@ -226,6 +231,7 @@ export const GIFTS: Gift[] = [
     day: 20,
     emoji: '🖼️',
     title: 'Nous deux, avant et maintenant',
+    game: 'who',
     message:
       'Nous à 17 ans et nous aujourd’hui, dans le même cadre.\nQuatorze ans n’ont pas suffi.\nViens le chercher.',
   },
