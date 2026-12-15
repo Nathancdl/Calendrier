@@ -251,11 +251,12 @@ export const GIFTS: Gift[] = [
   },
   {
     day: 21,
-    emoji: '🖼️',
-    title: 'Nous deux, avant et maintenant',
+    emoji: '🍥',
+    title: 'Retour chez Ippudo',
     game: 'who',
+    // Tes mots (15 décembre) : le ramen de votre première date, le 1er octobre, à refaire en 2027.
     message:
-      'Nous à 17 ans et nous aujourd’hui, dans le même cadre.\nQuatorze ans n’ont pas suffi.\nViens le chercher.',
+      'En 2027, retour chez Ippudo, pour un rappel de notre première date.\nIdéalement à la même table, et avec la même veste verte Adidas.',
   },
   {
     day: 22,
