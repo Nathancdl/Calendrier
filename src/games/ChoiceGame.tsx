@@ -83,6 +83,7 @@ const WHO: Round[] = [
   said('J’ai un passe droit avec le père Noel, on s’est arrangé autour d’un verre de lait', 'him', '18 novembre'),
   said('Ça va me manquer zazou mais moins que toi', 'her', '18 novembre'),
   said('Du moment que je suis avec toi c’est tout ce qui m’importe', 'him', '27 octobre'),
+  said('Ippudo ça tue aussi', 'her', '30 septembre'),
 ]
 
 /* ---------- Le quiz sur vous deux ---------- */

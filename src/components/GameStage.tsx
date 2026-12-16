@@ -6,11 +6,14 @@ import { CulpritGame } from '../games/CulpritGame'
 import { DarkroomGame } from '../games/DarkroomGame'
 import { DicoGame } from '../games/DicoGame'
 import { DipGame } from '../games/DipGame'
+import { FinaleGame } from '../games/FinaleGame'
 import { GravelGame } from '../games/GravelGame'
 import { MemoryGame } from '../games/MemoryGame'
 import { MenuGame } from '../games/MenuGame'
 import { OceanGame } from '../games/OceanGame'
 import { PenaltyGame } from '../games/PenaltyGame'
+import { PassportGame } from '../games/PassportGame'
+import { PlansGame } from '../games/PlansGame'
 import { PhotoGame } from '../games/PhotoGame'
 import { PlayerGame } from '../games/PlayerGame'
 import { RecipeGame } from '../games/RecipeGame'
@@ -22,7 +25,6 @@ import { StackGame } from '../games/StackGame'
 import { StillGame } from '../games/StillGame'
 import { StoryGame } from '../games/StoryGame'
 import { SwipeGame } from '../games/SwipeGame'
-import { TreeGame } from '../games/TreeGame'
 import type { GameProps } from '../games/types'
 import type { GameId, Gift } from '../gifts'
 import { formatDay } from '../time'
@@ -52,13 +54,20 @@ const GAMES: Record<GameId, GameInfo> = {
     replayLabel: 'Revoir la conversation',
     reread: true,
   },
-  tree: {
+  finale: {
     title: 'Le sapin des 24 jours',
-    rule: 'Accroche les 24 souvenirs du mois.',
-    Component: TreeGame,
-    wonText: 'Joyeux Noël ♥',
-    celebration: 2600,
-    replayLabel: 'Refaire le sapin',
+    rule: 'Ton mois de décembre, boule après boule.',
+    Component: FinaleGame,
+    wonText: 'Regarde la porte 👀',
+    celebration: 1500,
+  },
+  passport: {
+    title: 'Ta valise',
+    rule: 'Garde ce qu’il faut, sors le reste.',
+    Component: PassportGame,
+    wonText: 'Bon voyage ♥',
+    celebration: 1800,
+    replayLabel: 'Refaire la valise',
   },
   dip: {
     title: 'Trempe les orangettes',
@@ -193,6 +202,13 @@ const GAMES: Record<GameId, GameInfo> = {
     Component: SwipeGame,
     wonText: 'C’est sans fin ♥',
     replayLabel: 'Reclasser les cartes',
+  },
+  plans: {
+    title: 'Tu fais quoi du 21 au 23 décembre\u00a0?',
+    rule: 'Winnie répond à côté. Refuse jusqu’à la bonne réponse.',
+    Component: PlansGame,
+    wonText: 'Réponse validée ♥',
+    replayLabel: 'Reposer la question',
   },
   scratch: { title: 'Gratte pour découvrir', rule: 'Frotte la carte avec ton doigt.', Component: ScratchGame },
   memory: { title: 'Les chaussettes dépareillées', rule: 'Retrouve les six paires.', Component: MemoryGame },

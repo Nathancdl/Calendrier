@@ -89,7 +89,7 @@ function GiftCard({ gift, startWithGame, openedDays, onGameDone, onDismiss }: Ca
           opened={openedDays}
           replay={replaying}
           onWon={() => onGameDone(gift.day)}
-          onContinue={() => setPhase('note')}
+          onContinue={() => (gift.vanish && !replaying ? onDismiss() : setPhase('note'))}
         />
       </article>
     )

@@ -42,6 +42,8 @@ export const DOORS: Record<number, DoorLook> = {
   22: { narrow: at(8, 2), wide: at(5, 4), tone: 'cream' },
   23: { narrow: at(6, 2), wide: at(4, 2), tone: 'mustard' },
   24: { narrow: at(3, 2, 2, 2), wide: at(2, 3, 2, 2), tone: 'mustard' },
+  // La porte 25 prend la place de la 24, une fois son jeu gagné.
+  25: { narrow: at(3, 2, 2, 2), wide: at(2, 3, 2, 2), tone: 'mustard' },
 }
 
 const PATTERNS: Pattern[] = ['plain', 'dots', 'stripes', 'plain', 'diagonal']

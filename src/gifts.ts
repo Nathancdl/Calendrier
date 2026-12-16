@@ -1,7 +1,8 @@
 /**
  * Mini-jeux disponibles :
  * 'scratch' carte à gratter · 'memory' paires de chaussettes · 'catch' attrape les bo bun · 'penalty' tirs au but ·
- * 'tree' le sapin des 24 jours (le final : on y accroche les souvenirs de tout le mois) ·
+ * 'finale' le dernier jeu (le récap du mois sur le sapin, un peu de suspense, puis la porte 24 se transforme en 25) ·
+ * 'passport' la valise à faire, puis le passeport et son tampon (porte 25 ; les objets sont dans src/games/PassportGame.tsx) ·
  * 'flags' red flag ou green flag · 'quiz' le quiz sur vous deux ·
  * 'story' votre histoire rejouée en messages (l'ouverture du calendrier) ·
  * 'dip' tremper des écorces d'orange dans le chocolat ·
@@ -19,9 +20,10 @@
  * 'stack' le pot tout là-haut (cinq caisses à empiler pour que Winnie attrape le miel) ·
  * 'darkroom' la chambre noire (trois photos à agiter dans le bain ; elles se modifient dans src/games/DarkroomGame.tsx) ·
  * 'dico' le dico des bibs (dix mots à deviner lettre par lettre ; ils se modifient dans src/games/DicoGame.tsx) ·
- * 'who' qui l'a dit (dix-huit répliques, elle ou toi ; elles se modifient dans src/games/ChoiceGame.tsx) ·
+ * 'who' qui l'a dit (dix-neuf répliques, elle ou toi ; elles se modifient dans src/games/ChoiceGame.tsx) ·
  * 'gravel' les graviers de Bauer (traverser le stade sans tomber ; les phrases se modifient dans src/games/GravelGame.tsx) ·
- * 'swipe' de droite ou de gauche (seize cartes à faire glisser ; elles se modifient dans src/games/SwipeGame.tsx).
+ * 'swipe' de droite ou de gauche (seize cartes à faire glisser ; elles se modifient dans src/games/SwipeGame.tsx) ·
+ * 'plans' tu fais quoi du 21 au 23 décembre (elle refuse tes réponses jusqu'à la vraie ; le fil se modifie dans src/games/PlansGame.tsx).
  * Les cartes et les questions se modifient dans src/games/ChoiceGame.tsx, les messages dans src/games/StoryGame.tsx.
  */
 export type GameId =
@@ -29,7 +31,8 @@ export type GameId =
   | 'memory'
   | 'catch'
   | 'penalty'
-  | 'tree'
+  | 'finale'
+  | 'passport'
   | 'flags'
   | 'quiz'
   | 'story'
@@ -51,9 +54,10 @@ export type GameId =
   | 'who'
   | 'gravel'
   | 'swipe'
+  | 'plans'
 
 export type Gift = {
-  /** Jour de décembre (1 à 24). */
+  /** Jour de décembre (1 à 24, et 25 pour la porte qui remplace la 24 une fois son jeu gagné). */
   day: number
   /** Emoji visible derrière la porte une fois ouverte. */
   emoji: string
@@ -71,6 +75,8 @@ export type Gift = {
   mims?: boolean
   /** Affiche l'histoire du soir en petit livre à feuilleter, à la place du mot (son texte est dans src/bedtime.ts). */
   book?: boolean
+  /** Pas de mot après le jeu : la carte se referme toute seule (la porte 24, qui devient la 25). */
+  vanish?: boolean
 }
 
 /*
@@ -227,8 +233,7 @@ export const GIFTS: Gift[] = [
     emoji: '🌊',
     title: 'L’océan à Paris',
     game: 'ocean',
-    // ✏️ Le mot ne dit pas quel jour : ajoute « Ce soir, » ou « Demain, » au début selon le jour où vous y allez.
-    message: 'Je t’emmène voir l’océan sans quitter Paris, à l’Atelier des Lumières.',
+    message: 'En janvier, je t’emmène voir l’océan sans quitter Paris, à l’Atelier des Lumières.',
   },
   {
     day: 19,
@@ -242,12 +247,13 @@ export const GIFTS: Gift[] = [
   },
   {
     day: 20,
-    emoji: '⚖️',
-    title: 'Le mot de la fin',
+    emoji: '🍓',
+    title: 'Des framboises en plein décembre',
     game: 'swipe',
-    // Pas d'objet derrière cette porte pour l'instant : le mot est la moralité du jeu. Ajoute une ligne si tu offres quelque chose.
+    // ✏️ Une barquette de framboises et un granola de quinoa, à poser au petit-déj. Le 20 octobre elle écrivait
+    // « J'adore l'ecologie mais j'adore aussi les framboises en octobre finalement » et se moquait du « granola de quinoa ».
     message:
-      'On ne sera jamais d’accord sur la banane.\nMoralité de l’histoire\u00a0: je vais finir apolitique, et tu diras que c’est de droite.',
+      'Des framboises en plein décembre, et ton granola de bobo.\nMoralité de l’histoire\u00a0: je vais finir apolitique, et tu diras que c’est de droite.',
   },
   {
     day: 21,
@@ -260,10 +266,12 @@ export const GIFTS: Gift[] = [
   },
   {
     day: 22,
-    emoji: '🍾',
-    title: 'Champomy et jacuzzi',
-    message:
-      'Tu avais réclamé la suite jacuzzi en Normandie.\nJ’ai fait mieux : j’ai apporté le Champomy.\nUn petit Champomy et au dodo.',
+    emoji: '💌',
+    title: 'Ta lettre épistolaire',
+    game: 'plans',
+    // ✏️ La lettre est à écrire à la main et à glisser sous son oreiller. Elle l'attend depuis le 16 octobre :
+    // « j'attends ma lettre epistolaire à 5h du mat ».
+    message: 'Tu l’attends depuis le 16 octobre.\nTa lettre épistolaire est sous ton oreiller.',
   },
   {
     day: 23,
@@ -278,8 +286,18 @@ export const GIFTS: Gift[] = [
     day: 24,
     emoji: '🎁',
     title: 'Ton vrai cadeau',
-    game: 'tree',
-    message:
-      'Tu as été patiente pendant vingt-quatre jours.\nTon cadeau t’attend : appelle-moi, je te dis où il est.\nJoyeux Noël, mon amour.',
+    game: 'finale',
+    // Pas de mot : après le récap et le suspense, la carte se ferme et la porte 24 se transforme en porte 25.
+    // Rien ici ne doit parler de voyage, le titre et l'emoji se voient sur le sapin.
+    vanish: true,
+    message: '',
+  },
+  {
+    day: 25,
+    emoji: '✈️',
+    title: 'Florence, en mars',
+    game: 'passport',
+    // ✏️ La porte 25 n'apparaît qu'à la place de la 24, une fois le dernier jeu gagné. Elle s'ouvre le 25 à minuit.
+    message: 'On part à Florence en mars, tous les deux.\nPrends le sweat gris pour l’avion.\nJoyeux Noël, mon amour.',
   },
 ]

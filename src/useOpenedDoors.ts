@@ -50,3 +50,6 @@ export const useOpenedDoors = () => useStoredDays(DOORS_KEY)
 
 /** Les jours dont le mini-jeu a déjà été réussi (ou passé) : on ne le repropose pas. */
 export const usePlayedGames = () => useStoredDays(GAMES_KEY)
+
+/** Vrai (25 dans l'ensemble) une fois que la porte 24 s'est refermée pour devenir la 25. */
+export const useLastDoor = () => useStoredDays(`${DOORS_KEY}-porte-25`)

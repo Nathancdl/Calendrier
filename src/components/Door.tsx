@@ -11,6 +11,8 @@ type Props = {
   emoji: string
   title: string
   onPress: (day: number, state: DoorState) => void
+  /** Pendant la métamorphose de la porte 24 : l'ancien numéro, qui bascule pour laisser place au nouveau. */
+  flipFrom?: number
 }
 
 const SHAKE: Keyframe[] = [
@@ -21,7 +23,7 @@ const SHAKE: Keyframe[] = [
   { transform: 'translateX(0) rotate(0)' },
 ]
 
-export const Door = memo(function Door({ day, state, emoji, title, onPress }: Props) {
+export const Door = memo(function Door({ day, state, emoji, title, onPress, flipFrom }: Props) {
   const look = DOORS[day]
   const style = {
     '--area': look.narrow,
@@ -51,6 +53,7 @@ export const Door = memo(function Door({ day, state, emoji, title, onPress }: Pr
       data-tone={look.tone}
       data-pattern={patternOf(day)}
       data-state={state}
+      data-flipping={Boolean(flipFrom)}
       aria-label={label}
       aria-disabled={state === 'locked'}
       onClick={handleClick}
@@ -59,7 +62,14 @@ export const Door = memo(function Door({ day, state, emoji, title, onPress }: Pr
         {state === 'open' && <span className="door__emoji">{emoji}</span>}
       </span>
       <span className="door__leaf" aria-hidden="true">
-        <span className="door__number">{day}</span>
+        {flipFrom ? (
+          <span className="door__flip">
+            <span className="door__number door__number--old">{flipFrom}</span>
+            <span className="door__number door__number--new">{day}</span>
+          </span>
+        ) : (
+          <span className="door__number">{day}</span>
+        )}
       </span>
     </button>
   )
