@@ -7,6 +7,7 @@ import { DarkroomGame } from '../games/DarkroomGame'
 import { DicoGame } from '../games/DicoGame'
 import { DipGame } from '../games/DipGame'
 import { FinaleGame } from '../games/FinaleGame'
+import { FutureGame } from '../games/FutureGame'
 import { GravelGame } from '../games/GravelGame'
 import { MemoryGame } from '../games/MemoryGame'
 import { MenuGame } from '../games/MenuGame'
@@ -224,6 +225,14 @@ const GAMES: Record<GameId, GameInfo> = {
     Component: FlagsGame,
   },
   quiz: { title: 'Le quiz du chapitre 1', rule: 'Cinq questions sur nous deux.', Component: QuizGame },
+  future: {
+    title: 'Dans 12 ans on sera où\u00a0?',
+    rule: 'Choisis notre vie en 2038.',
+    Component: FutureGame,
+    wonText: 'Rendez-vous en 2038 ♥',
+    celebration: 1400,
+    replayLabel: 'Refaire 2038',
+  },
 }
 
 /** Délai avant de proposer « Passer le jeu » : personne ne doit rester coincé devant son cadeau. */

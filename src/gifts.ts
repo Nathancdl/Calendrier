@@ -2,6 +2,7 @@
  * Mini-jeux disponibles :
  * 'scratch' carte à gratter · 'memory' paires de chaussettes · 'catch' attrape les bo bun · 'penalty' tirs au but ·
  * 'finale' le dernier jeu (le récap du mois sur le sapin, un peu de suspense, puis la porte 24 se transforme en 25) ·
+ * 'future' dans 12 ans on sera où (elle compose 2038, puis découvre ta vraie réponse du 27 octobre) ·
  * 'passport' la valise à faire, puis le passeport et son tampon (porte 25 ; les objets sont dans src/games/PassportGame.tsx) ·
  * 'flags' red flag ou green flag · 'quiz' le quiz sur vous deux ·
  * 'story' votre histoire rejouée en messages (l'ouverture du calendrier) ·
@@ -33,6 +34,7 @@ export type GameId =
   | 'penalty'
   | 'finale'
   | 'passport'
+  | 'future'
   | 'flags'
   | 'quiz'
   | 'story'
@@ -275,12 +277,12 @@ export const GIFTS: Gift[] = [
   },
   {
     day: 23,
-    emoji: '✉️',
-    title: 'Le chapitre 2',
-    game: 'quiz',
-    mims: true,
-    message:
-      'Tu m’as demandé où on sera dans douze ans.\nJe ne sais pas où, mais je sais avec qui.\nLe chapitre 1 a mis quatorze ans à s’écrire. Le chapitre 2, je ne le lâche plus.',
+    emoji: '🧼',
+    title: 'Le premier savon de la marque',
+    game: 'future',
+    // ✏️ Un savon artisanal à lui offrir. Le 27 octobre, à « Dans 12 ans on sera ou zouzou », tu avais répondu
+    // « On serra en famille a vendre du savon au canada » (et le 20 octobre elle te disait « Tu vends grave du savon 🤣 »).
+    message: 'Dans douze ans, on vend du savon au Canada.\nVoici le premier.',
   },
   {
     day: 24,

@@ -6278,6 +6278,115 @@ body::before {
   animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
+/* Dans 12 ans on sera où */
+
+.future {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+
+.future__bubble {
+  max-width: 92%;
+  animation: finale-in 0.35s ease both;
+}
+
+.future__count {
+  margin: 4px 0 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--brick);
+}
+
+.future__question {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 100;
+  font-weight: 650;
+  font-size: 1.35rem;
+  text-align: center;
+}
+
+.future__options {
+  display: grid;
+  gap: 8px;
+}
+
+.future__option {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: #fffaf0;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(26, 34, 86, 0.12);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.future__option[data-picked='true'] {
+  border-color: var(--brick);
+  background: #fde9dc;
+}
+
+.future__emoji {
+  font-size: 1.5rem;
+  line-height: 1;
+  text-align: center;
+}
+
+.future__reply {
+  display: grid;
+  min-height: 3.2em;
+}
+
+.future__card {
+  display: grid;
+  gap: 8px;
+  padding: 16px 18px;
+  border: 2px dashed rgba(155, 47, 47, 0.45);
+  border-radius: 16px;
+  background: #fffaf0;
+  animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.future__year {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.2rem;
+  line-height: 1;
+  text-align: center;
+  color: var(--brick);
+}
+
+.future__summary {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  text-align: left;
+}
+
+.future__lead {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #5b4650;
+}
+
 /* La valise et le passeport */
 
 .passport-game {
