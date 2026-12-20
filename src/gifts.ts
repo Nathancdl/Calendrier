@@ -232,10 +232,12 @@ export const GIFTS: Gift[] = [
   },
   {
     day: 18,
-    emoji: '🌊',
-    title: 'L’océan à Paris',
-    game: 'ocean',
-    message: 'En janvier, je t’emmène voir l’océan sans quitter Paris, à l’Atelier des Lumières.',
+    emoji: '🍥',
+    title: 'Retour chez Ippudo',
+    game: 'who',
+    // Tes mots (15 décembre) : le ramen de votre première date, le 1er octobre, à refaire en 2027.
+    message:
+      'En 2027, retour chez Ippudo, pour un rappel de notre première date.\nIdéalement à la même table, et avec la même veste verte Adidas.',
   },
   {
     day: 19,
@@ -259,12 +261,10 @@ export const GIFTS: Gift[] = [
   },
   {
     day: 21,
-    emoji: '🍥',
-    title: 'Retour chez Ippudo',
-    game: 'who',
-    // Tes mots (15 décembre) : le ramen de votre première date, le 1er octobre, à refaire en 2027.
-    message:
-      'En 2027, retour chez Ippudo, pour un rappel de notre première date.\nIdéalement à la même table, et avec la même veste verte Adidas.',
+    emoji: '🌊',
+    title: 'L’océan à Paris',
+    game: 'ocean',
+    message: 'En janvier, je t’emmène voir l’océan sans quitter Paris, à l’Atelier des Lumières.',
   },
   {
     day: 22,
