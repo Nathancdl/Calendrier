@@ -7,11 +7,19 @@ const GAMES_KEY = `${DOORS_KEY}-jeux`
 
 // En développement (ou avec la clé de test), ?reset referme toutes les portes, remet les mini-jeux à zéro
 // et efface ce que les jeux ont mémorisé (la commande du dîner, par exemple).
-if (TEST_ACCESS && new URLSearchParams(window.location.search).has('reset')) {
+// ?porte=25 fait pareil, puis se place juste après le jeu du 24 : la porte 25 est là, prête à ouvrir
+// (à combiner avec &date=2026-12-25T08:00).
+const params = new URLSearchParams(window.location.search)
+const testLastDoor = params.get('porte') === '25'
+if (TEST_ACCESS && (params.has('reset') || testLastDoor)) {
   try {
     Object.keys(localStorage)
       .filter((key) => key.startsWith(DOORS_KEY))
       .forEach((key) => localStorage.removeItem(key))
+    if (testLastDoor) {
+      localStorage.setItem(GAMES_KEY, '[24]')
+      localStorage.setItem(`${DOORS_KEY}-porte-25`, '[25]')
+    }
   } catch {
     // Stockage indisponible : rien à effacer.
   }
