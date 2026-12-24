@@ -4,7 +4,7 @@
  * (OWN_GIFTS) n'apparaissent nulle part dans le calendrier : c'est toi qui envoies leurs liens.
  */
 
-export type FamilyId = 'classe' | 'sirop' | 'dodo' | 'citadelle'
+export type FamilyId = 'classe' | 'sirop' | 'dodo' | 'citadelle' | 'marche'
 
 export type FamilyGift = {
   id: FamilyId
@@ -70,20 +70,18 @@ const PARENTS_GIFT: FamilyGift = {
   pdfLabel: 'Ouvrir vos places',
 }
 
-/** Le cadeau de ton frère, de sa copine et des filles. */
+/** Le cadeau de ton frère et de sa copine. (L'autre jeu prêt pour eux, 'citadelle', s'essaie en changeant l'id.) */
 const BROTHER_GIFT: FamilyGift = {
-  id: 'citadelle',
+  id: 'marche',
   token: '3987cf5ba6e7',
-  shareEmoji: '🏰',
+  shareEmoji: '🍽️',
   shareText: 'Joyeux Noël\u00a0! Votre cadeau est ici\u00a0:',
-  // ✏️ À remplacer par leurs prénoms.
-  names: 'la tribu de Blaye',
-  emoji: '🏰',
-  title: 'Mystères à la Citadelle',
-  message: 'Un jeu de piste dans la citadelle, tous les quatre.\nVous choisissez le jour, je m’occupe du reste.\nJoyeux Noël\u00a0!',
-  // ✏️ Quand le bon cadeau est acheté : le déposer dans public/noel/ et ajouter pdf: 'noel/….pdf' ici.
-  url: 'https://the-room.fr/explor-game/',
-  pdfLabel: 'Voir le jeu',
+  names: 'Romane et Cecilia',
+  emoji: '🍽️',
+  title: 'Une table pour deux',
+  message: 'Un déjeuner à La Citadelle, à Blaye\u00a0: le menu «\u00a0Retour du marché\u00a0», avec vue sur l’estuaire.\nJoyeux Noël\u00a0!',
+  pdf: 'noel/menu-b57450d1c948352c.pdf',
+  pdfLabel: 'Ouvrir votre bon cadeau',
 }
 
 const OWN_GIFTS = [PARENTS_GIFT, BROTHER_GIFT]

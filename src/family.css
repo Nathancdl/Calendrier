@@ -951,3 +951,202 @@
     transform: translateY(60px);
   }
 }
+
+/* Retour du marché : la carte prend les couleurs d'une salle de restaurant pendant le jeu. */
+
+.family__card[data-game='marche'] {
+  padding: 0 16px;
+  background: linear-gradient(#4a1f22, #2a1012);
+  color: #fbeedd;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 207, 122, 0.3),
+    0 30px 80px rgba(0, 0, 0, 0.55);
+}
+
+.family__card[data-game='marche'] .gift__title,
+.family__card[data-game='marche'] .game__won {
+  color: var(--amber);
+}
+
+.family__card[data-game='marche'] .game__rule,
+.family__card[data-game='marche'] .game__skip {
+  color: rgba(251, 238, 221, 0.82);
+}
+
+.market {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  justify-items: center;
+  width: 100%;
+}
+
+.market__stall {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.market__line {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.market__button {
+  background: var(--amber);
+  color: #2b1a22;
+}
+
+.market__button:focus-visible {
+  outline-color: #fff;
+}
+
+.market__board {
+  display: block;
+  width: 100%;
+  height: min(400px, 62dvh);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(255, 207, 122, 0.2);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.market__order {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.market__order li {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  padding: 5px 2px 7px;
+  border-radius: 10px;
+  background: rgba(255, 240, 214, 0.1);
+  transition: background 0.3s ease;
+}
+
+.market__order li[data-done='true'] {
+  background: rgba(255, 207, 122, 0.3);
+}
+
+.market__order canvas {
+  width: 36px;
+  height: 36px;
+}
+
+.market__ticks {
+  display: flex;
+  gap: 4px;
+}
+
+.market__ticks span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 240, 214, 0.25);
+}
+
+.market__ticks span[data-lit='true'] {
+  background: var(--amber);
+}
+
+.market__notice {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.market__table {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.market__table:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.market__table svg {
+  display: block;
+  width: 100%;
+}
+
+.market__cloche {
+  transform-origin: 180px 280px;
+  animation: market-invite 2.4s ease-in-out infinite;
+}
+
+.market__glow,
+.market__card {
+  opacity: 0;
+}
+
+.market[data-open='true'] .market__cloche {
+  animation: market-lift 1.3s cubic-bezier(0.4, 0, 0.3, 1) both;
+}
+
+.market[data-open='true'] .market__glow {
+  opacity: 1;
+  transition: opacity 0.9s ease 0.2s;
+}
+
+.market[data-open='true'] .market__card {
+  opacity: 1;
+  transition: opacity 0.5s ease 0.35s;
+}
+
+.market__verdict {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 100;
+  font-weight: 620;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  color: var(--amber);
+  text-wrap: balance;
+  animation: finale-in 0.6s ease 0.6s both;
+}
+
+@keyframes market-invite {
+  0%,
+  70%,
+  100% {
+    transform: none;
+  }
+  80% {
+    transform: translateY(-5px) rotate(-1.5deg);
+  }
+  90% {
+    transform: translateY(-2px) rotate(1deg);
+  }
+}
+
+@keyframes market-lift {
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-380px) rotate(-14deg);
+  }
+}

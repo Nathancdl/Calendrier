@@ -3,6 +3,7 @@ import { YEAR } from '../config'
 import { FAMILY_SIGNATURE, type FamilyGift, type FamilyId } from '../family'
 import { CitadelGame } from '../games/CitadelGame'
 import { ClassGame } from '../games/ClassGame'
+import { MarketGame } from '../games/MarketGame'
 import { NightGame } from '../games/NightGame'
 import { SyrupGame } from '../games/SyrupGame'
 import { forget, useStored } from '../useStored'
@@ -46,6 +47,13 @@ const GAMES: Record<FamilyId, FamilyGame> = {
     Component: CitadelGame,
     wonText: 'Mystère résolu',
     skipDelay: 30_000,
+  },
+  marche: {
+    title: 'Retour du marché',
+    rule: 'Tranchez les légumes. Pas les affaires des petites.',
+    Component: MarketGame,
+    wonText: 'C’est servi',
+    skipDelay: 25_000,
   },
 }
 
