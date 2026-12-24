@@ -17,8 +17,13 @@ const REVEAL_DELAY = 800
 const FLIP_DURATION = 2900
 /** La porte cachée derrière la 24. */
 const LAST_DAY = 25
+/** À partir du 24 à midi (heure de Paris), toucher la porte 25 encore fermée donne un indice de plus. */
+const BONUS_CLUE_TIME = Date.UTC(YEAR, 11, 24, 11)
+/** ✏️ L'indice bonus : les 463 marches pour monter en haut du Dôme de Florence. */
+const BONUS_CLUE = 'Indice bonus\u00a0: 🧗 « 463 marches. » La suite à minuit.'
 
-type Toast = { id: number; text: string }
+/** duration : durée d'affichage en millisecondes (2,8 s par défaut). */
+type Toast = { id: number; text: string; duration?: number }
 
 export default function App() {
   const now = useNow()
@@ -53,7 +58,12 @@ export default function App() {
       setFlipping(false)
       setToast({
         id: Date.now(),
-        text: getNow() >= unlockTime(LAST_DAY) ? 'Une porte 25\u00a0? Ouvre-la.' : 'Une porte 25\u00a0? Elle s’ouvre à minuit.',
+        text:
+          getNow() >= unlockTime(LAST_DAY)
+            ? 'Une porte 25\u00a0? Ouvre-la.'
+            : getNow() >= BONUS_CLUE_TIME
+              ? 'Une porte 25\u00a0? Elle s’ouvre à minuit. Touche-la pour un indice.'
+              : 'Une porte 25\u00a0? Elle s’ouvre à minuit.',
       })
     }, FLIP_DURATION)
     return () => window.clearTimeout(timer)
@@ -70,13 +80,17 @@ export default function App() {
 
   useEffect(() => {
     if (!toast) return
-    const timer = window.setTimeout(() => setToast(null), 2800)
+    const timer = window.setTimeout(() => setToast(null), toast.duration ?? 2800)
     return () => window.clearTimeout(timer)
   }, [toast])
 
   const handlePress = useCallback(
     (day: number, state: DoorState) => {
       if (state === 'locked') {
+        if (day === LAST_DAY && getNow() >= BONUS_CLUE_TIME) {
+          setToast({ id: Date.now(), text: BONUS_CLUE, duration: 6000 })
+          return
+        }
         setToast({ id: Date.now(), text: `Au panier ! La porte ${day} s’ouvre le ${formatDay(day)}.` })
         return
       }
@@ -147,9 +161,14 @@ export default function App() {
                 </p>
               ) : (
                 lastTomorrow && (
-                  <p className="status__next">
-                    Encore un dodo : dernière porte dans <NextDoorTimer target={unlockTime(LAST_DAY)} now={now} />
-                  </p>
+                  <>
+                    <p className="status__next">
+                      Encore un dodo : dernière porte dans <NextDoorTimer target={unlockTime(LAST_DAY)} now={now} />
+                    </p>
+                    {now >= BONUS_CLUE_TIME && (
+                      <p className="status__next">Un indice bonus t’attend derrière la porte 25.</p>
+                    )}
+                  </>
                 )
               )}
               <div className="progress">
