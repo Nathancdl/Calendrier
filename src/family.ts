@@ -1,10 +1,10 @@
 /*
  * Les cadeaux des familles : une page secrète par couple, avec son jeu, puis le bouton qui ouvre le PDF.
- * Les deux de FAMILY_GIFTS sont transmis par Chloé depuis la porte 25 ; celui de tes parents (PARENTS_GIFT)
- * n'apparaît nulle part dans le calendrier : c'est toi qui envoies son lien.
+ * Les deux de FAMILY_GIFTS sont transmis par Chloé depuis la porte 25 ; ceux de tes parents et de ton frère
+ * (OWN_GIFTS) n'apparaissent nulle part dans le calendrier : c'est toi qui envoies leurs liens.
  */
 
-export type FamilyId = 'classe' | 'sirop' | 'dodo'
+export type FamilyId = 'classe' | 'sirop' | 'dodo' | 'citadelle'
 
 export type FamilyGift = {
   id: FamilyId
@@ -20,7 +20,9 @@ export type FamilyGift = {
   title: string
   message: string
   /** Le fichier, dans public/noel/. Pour changer de billet, remplace le fichier en gardant son nom. */
-  pdf: string
+  pdf?: string
+  /** L'adresse ouverte par le bouton tant qu'il n'y a pas de PDF. */
+  url?: string
   pdfLabel: string
 }
 
@@ -68,10 +70,28 @@ const PARENTS_GIFT: FamilyGift = {
   pdfLabel: 'Ouvrir vos places',
 }
 
+/** Le cadeau de ton frère, de sa copine et des filles. */
+const BROTHER_GIFT: FamilyGift = {
+  id: 'citadelle',
+  token: '3987cf5ba6e7',
+  shareEmoji: '🏰',
+  shareText: 'Joyeux Noël\u00a0! Votre cadeau est ici\u00a0:',
+  // ✏️ À remplacer par leurs prénoms.
+  names: 'la tribu de Blaye',
+  emoji: '🏰',
+  title: 'Mystères à la Citadelle',
+  message: 'Un jeu de piste dans la citadelle, tous les quatre.\nVous choisissez le jour, je m’occupe du reste.\nJoyeux Noël\u00a0!',
+  // ✏️ Quand le bon cadeau est acheté : le déposer dans public/noel/ et ajouter pdf: 'noel/….pdf' ici.
+  url: 'https://the-room.fr/explor-game/',
+  pdfLabel: 'Voir le jeu',
+}
+
+const OWN_GIFTS = [PARENTS_GIFT, BROTHER_GIFT]
+
 /** La page de famille demandée par l'adresse, s'il y en a une. */
 export function familyFromUrl(): FamilyGift | undefined {
   const token = new URLSearchParams(window.location.search).get('noel')
-  return [...FAMILY_GIFTS, PARENTS_GIFT].find((family) => family.token === token)
+  return [...FAMILY_GIFTS, ...OWN_GIFTS].find((family) => family.token === token)
 }
 
 export const familyLink = (family: FamilyGift) =>

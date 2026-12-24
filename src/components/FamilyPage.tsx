@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ComponentType } from 'react'
 import { YEAR } from '../config'
 import { FAMILY_SIGNATURE, type FamilyGift, type FamilyId } from '../family'
+import { CitadelGame } from '../games/CitadelGame'
 import { ClassGame } from '../games/ClassGame'
 import { NightGame } from '../games/NightGame'
 import { SyrupGame } from '../games/SyrupGame'
@@ -38,6 +39,13 @@ const GAMES: Record<FamilyId, FamilyGame> = {
     Component: NightGame,
     wonText: 'Elles dorment ♥',
     skipDelay: 25_000,
+  },
+  citadelle: {
+    title: 'Nuit à la citadelle',
+    rule: 'L’un tient la lampe, l’autre ouvre l’œil.',
+    Component: CitadelGame,
+    wonText: 'Mystère résolu',
+    skipDelay: 30_000,
   },
 }
 
@@ -93,7 +101,7 @@ export function FamilyPage({ family }: { family: FamilyGift }) {
         <p className="eyebrow">Noël {YEAR}</p>
         <h1 className="family__names">Pour {family.names}</h1>
 
-        <article className="gift__card family__card" data-revealed={phase === 'note'} key={phase}>
+        <article className="gift__card family__card" data-game={phase === 'game' ? family.id : undefined} data-revealed={phase === 'note'} key={phase}>
           {phase === 'game' ? (
             <div className="game">
               <h2 className="gift__title">{title}</h2>
@@ -120,7 +128,7 @@ export function FamilyPage({ family }: { family: FamilyGift }) {
               <p className="gift__message">{family.message}</p>
               <p className="gift__signature">— {FAMILY_SIGNATURE}</p>
               <div className="gift__actions">
-                <a className="button" href={`${import.meta.env.BASE_URL}${family.pdf}`} target="_blank" rel="noreferrer">
+                <a className="button" href={family.pdf ? `${import.meta.env.BASE_URL}${family.pdf}` : family.url} target="_blank" rel="noreferrer">
                   {family.pdfLabel}
                 </a>
                 <button type="button" className="gift__replay" onClick={replay}>
