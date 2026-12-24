@@ -8,3 +8,6 @@ dist
 /*.html
 !/index.html
 /imessage_export/
+
+# Les billets d'origine posés à la racine : le site utilise leurs copies dans public/noel/.
+/*.pdf

@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import { SIGNATURE } from '../config'
 import type { Gift } from '../gifts'
 import { formatDay } from '../time'
 import { Book } from './Book'
+import { FamilyShare } from './FamilyShare'
 import { GameStage, replayLabelOf } from './GameStage'
 
 type Props = {
@@ -18,6 +19,8 @@ type Props = {
 /** La carte qui s'affiche quand une porte est ouverte : un mini-jeu éventuel, puis le petit mot. */
 export function GiftDialog({ gift, gamePlayed, openedDays, onGameDone, onClose }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null)
+  /** Ce qu'il faut faire à la place de fermer, quand la carte a encore quelque chose à montrer. */
+  const leaveRef = useRef<(() => void) | null>(null)
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -38,9 +41,16 @@ export function GiftDialog({ gift, gamePlayed, openedDays, onGameDone, onClose }
       className="gift"
       aria-labelledby="gift-title"
       onClose={onClose}
+      onCancel={(event) => {
+        if (!leaveRef.current) return
+        event.preventDefault()
+        leaveRef.current()
+      }}
       // Un clic sur le fond (en dehors de la carte) referme la carte.
       onClick={(event) => {
-        if (event.target === event.currentTarget) event.currentTarget.close()
+        if (event.target !== event.currentTarget) return
+        if (leaveRef.current) leaveRef.current()
+        else event.currentTarget.close()
       }}
     >
       {gift && (
@@ -50,6 +60,7 @@ export function GiftDialog({ gift, gamePlayed, openedDays, onGameDone, onClose }
           startWithGame={Boolean(gift.game) && !gamePlayed}
           openedDays={openedDays}
           onGameDone={onGameDone}
+          leaveRef={leaveRef}
           onDismiss={() => dialogRef.current?.close()}
         />
       )}
@@ -63,19 +74,31 @@ type CardProps = {
   openedDays: ReadonlySet<number>
   onGameDone: (day: number) => void
   onDismiss: () => void
+  leaveRef: RefObject<(() => void) | null>
 }
 
-function GiftCard({ gift, startWithGame, openedDays, onGameDone, onDismiss }: CardProps) {
+function GiftCard({ gift, startWithGame, openedDays, onGameDone, onDismiss, leaveRef }: CardProps) {
   // Décidé une fois à l'ouverture : gagner le jeu ne doit pas faire disparaître l'écran de victoire.
-  const [phase, setPhase] = useState<'game' | 'note'>(startWithGame ? 'game' : 'note')
+  const [phase, setPhase] = useState<'game' | 'note' | 'family'>(startWithGame ? 'game' : 'note')
   /** Vrai quand elle est revenue au jeu depuis le mot, pour le revoir. */
   const [replaying, setReplaying] = useState(false)
   const replayLabel = gift.game ? replayLabelOf(gift.game) : undefined
   const cardRef = useRef<HTMLElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
 
+  /** Quitter le mot : la carte se ferme, sauf à la porte 25 où il reste les cadeaux de sa famille. */
+  const leaveNote = () => (gift.family ? setPhase('family') : onDismiss())
+
+  // Un toucher à côté de la carte ou la touche Échap ne doivent pas lui faire rater cette suite.
   useEffect(() => {
-    if (phase !== 'note') return
+    leaveRef.current = phase === 'note' && gift.family ? () => setPhase('family') : null
+    return () => {
+      leaveRef.current = null
+    }
+  }, [phase, gift.family, leaveRef])
+
+  useEffect(() => {
+    if (phase === 'game') return
     closeRef.current?.focus({ preventScroll: true })
     cardRef.current?.scrollTo(0, 0)
   }, [phase])
@@ -91,6 +114,14 @@ function GiftCard({ gift, startWithGame, openedDays, onGameDone, onDismiss }: Ca
           onWon={() => onGameDone(gift.day)}
           onContinue={() => (gift.vanish && !replaying ? onDismiss() : setPhase('note'))}
         />
+      </article>
+    )
+  }
+
+  if (phase === 'family') {
+    return (
+      <article ref={cardRef} className="gift__card">
+        <FamilyShare onClose={onDismiss} />
       </article>
     )
   }
@@ -117,7 +148,7 @@ function GiftCard({ gift, startWithGame, openedDays, onGameDone, onDismiss }: Ca
             {gift.link.label}
           </a>
         )}
-        <button ref={closeRef} type="button" className="button" data-autofocus onClick={onDismiss}>
+        <button ref={closeRef} type="button" className="button" data-autofocus onClick={leaveNote}>
           Baccord ♥
         </button>
         {replayLabel && (

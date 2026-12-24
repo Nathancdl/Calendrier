@@ -77,6 +77,8 @@ export type Gift = {
   mims?: boolean
   /** Affiche l'histoire du soir en petit livre à feuilleter, à la place du mot (son texte est dans src/bedtime.ts). */
   book?: boolean
+  /** Après le mot, un peu de suspense puis les deux jeux à envoyer à sa famille (porte 25 ; voir src/family.ts). */
+  family?: boolean
   /** Pas de mot après le jeu : la carte se referme toute seule (la porte 24, qui devient la 25). */
   vanish?: boolean
 }
@@ -299,6 +301,7 @@ export const GIFTS: Gift[] = [
     emoji: '✈️',
     title: 'Florence, en mars',
     game: 'passport',
+    family: true,
     // ✏️ La porte 25 n'apparaît qu'à la place de la 24, une fois le dernier jeu gagné. Elle s'ouvre le 25 à minuit.
     message: 'On part à Florence en mars, tous les deux.\nPrends le sweat gris pour l’avion.\nJoyeux Noël, mon amour.',
   },
