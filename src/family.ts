@@ -4,7 +4,7 @@
  * (OWN_GIFTS) n'apparaissent nulle part dans le calendrier : c'est toi qui envoies leurs liens.
  */
 
-export type FamilyId = 'classe' | 'sirop' | 'dodo' | 'citadelle' | 'marche'
+export type FamilyId = 'classe' | 'sirop' | 'dodo' | 'cles'
 
 export type FamilyGift = {
   id: FamilyId
@@ -70,9 +70,9 @@ const PARENTS_GIFT: FamilyGift = {
   pdfLabel: 'Ouvrir vos places',
 }
 
-/** Le cadeau de ton frère et de sa copine. (L'autre jeu prêt pour eux, 'citadelle', s'essaie en changeant l'id.) */
+/** Le cadeau de ton frère et de sa copine : deux jeux, deux clés, un cadenas. */
 const BROTHER_GIFT: FamilyGift = {
-  id: 'marche',
+  id: 'cles',
   token: '3987cf5ba6e7',
   shareEmoji: '🍽️',
   shareText: 'Joyeux Noël\u00a0! Votre cadeau est ici\u00a0:',

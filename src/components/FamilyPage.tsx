@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type ComponentType } from 'react'
 import { YEAR } from '../config'
 import { FAMILY_SIGNATURE, type FamilyGift, type FamilyId } from '../family'
-import { CitadelGame } from '../games/CitadelGame'
 import { ClassGame } from '../games/ClassGame'
-import { MarketGame } from '../games/MarketGame'
+import { KeysGame, type FamilyScene } from '../games/KeysGame'
 import { NightGame } from '../games/NightGame'
 import { SyrupGame } from '../games/SyrupGame'
 import { forget, useStored } from '../useStored'
@@ -12,10 +11,10 @@ import { Snow } from './Snow'
 type FamilyGame = {
   title: string
   rule: string
-  Component: ComponentType<{ onWin: () => void }>
+  Component: ComponentType<{ onWin: () => void; onScene: (scene: FamilyScene | null) => void }>
   wonText: string
-  /** Délai avant de proposer « Passer le jeu », en millisecondes. */
-  skipDelay: number
+  /** Délai avant de proposer « Passer le jeu », en millisecondes. Sans délai, on ne le propose pas. */
+  skipDelay?: number
 }
 
 const GAMES: Record<FamilyId, FamilyGame> = {
@@ -41,19 +40,11 @@ const GAMES: Record<FamilyId, FamilyGame> = {
     wonText: 'Elles dorment ♥',
     skipDelay: 25_000,
   },
-  citadelle: {
-    title: 'Nuit à la citadelle',
-    rule: 'L’un tient la lampe, l’autre ouvre l’œil.',
-    Component: CitadelGame,
-    wonText: 'Mystère résolu',
-    skipDelay: 30_000,
-  },
-  marche: {
-    title: 'Retour du marché',
-    rule: 'Tranchez les légumes. Pas les affaires des petites.',
-    Component: MarketGame,
-    wonText: 'C’est servi',
-    skipDelay: 25_000,
+  cles: {
+    title: 'Deux clés pour un cadeau',
+    rule: 'Deux jeux à faire ensemble. Chacun cache une clé.',
+    Component: KeysGame,
+    wonText: 'Midi trente, à table\u00a0!',
   },
 }
 
@@ -66,6 +57,8 @@ export function FamilyPage({ family }: { family: FamilyGift }) {
   const [played, setPlayed] = useStored(`famille-${family.id}`, false)
   // Décidé à l'ouverture : gagner ne doit pas faire disparaître l'écran de victoire.
   const [phase, setPhase] = useState<'game' | 'note'>(played ? 'note' : 'game')
+  /** Certains jeux en contiennent d'autres : ils changent alors le titre et les couleurs de la carte. */
+  const [scene, setScene] = useState<FamilyScene | null>(null)
   const [won, setWon] = useState(false)
   const [canSkip, setCanSkip] = useState(false)
   const timer = useRef<number | undefined>(undefined)
@@ -76,7 +69,7 @@ export function FamilyPage({ family }: { family: FamilyGift }) {
   }, [family.names])
 
   useEffect(() => {
-    if (phase !== 'game') return
+    if (phase !== 'game' || skipDelay === undefined) return
     const skip = window.setTimeout(() => setCanSkip(true), skipDelay)
     return () => window.clearTimeout(skip)
   }, [phase, skipDelay])
@@ -95,10 +88,11 @@ export function FamilyPage({ family }: { family: FamilyGift }) {
   }, [setPlayed, showNote])
 
   const replay = () => {
-    // La classe garde ses gommettes en mémoire : on repart de zéro.
+    // La classe garde ses gommettes en mémoire, le cadenas ses clés : on repart de zéro.
     forget('classe')
+    forget('cles')
     setWon(false)
-    setCanSkip(true)
+    setCanSkip(skipDelay !== undefined)
     setPhase('game')
   }
 
@@ -109,12 +103,12 @@ export function FamilyPage({ family }: { family: FamilyGift }) {
         <p className="eyebrow">Noël {YEAR}</p>
         <h1 className="family__names">Pour {family.names}</h1>
 
-        <article className="gift__card family__card" data-game={phase === 'game' ? family.id : undefined} data-revealed={phase === 'note'} key={phase}>
+        <article className="gift__card family__card" data-game={phase === 'game' ? (scene?.theme ?? family.id) : undefined} data-revealed={phase === 'note'} key={phase}>
           {phase === 'game' ? (
             <div className="game">
-              <h2 className="gift__title">{title}</h2>
-              <p className="game__rule">{rule}</p>
-              <Component onWin={handleWin} />
+              <h2 className="gift__title">{scene?.title ?? title}</h2>
+              <p className="game__rule">{scene?.rule ?? rule}</p>
+              <Component onWin={handleWin} onScene={setScene} />
               <div className="game__footer">
                 {won ? (
                   <p className="game__won">{wonText}</p>

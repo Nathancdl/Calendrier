@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
+import { KeyShape } from './BrassKey'
 
 /*
  * Retour du marché : les légumes volent au-dessus de la planche et se tranchent d'un geste, à un ou
@@ -235,7 +236,7 @@ const TOYS: Toy[] = [
 const NEEDED = 3
 const TABLE_END = 3200
 
-export function MarketGame({ onWin }: { onWin: () => void }) {
+export function MarketGame({ onWin, code }: { onWin: () => void; code: string }) {
   const [step, setStep] = useState<Step>('intro')
   const toTable = useCallback(() => setStep('table'), [])
 
@@ -251,7 +252,7 @@ export function MarketGame({ onWin }: { onWin: () => void }) {
     )
   }
   if (step === 'kitchen') return <Kitchen onDone={toTable} />
-  return <Table onWin={onWin} />
+  return <Table onWin={onWin} code={code} />
 }
 
 /* ---------- 1. La cuisine ---------- */
@@ -635,7 +636,7 @@ function Thumb({ draw }: { draw: Draw }) {
 
 /* ---------- 2. La table ---------- */
 
-function Table({ onWin }: { onWin: () => void }) {
+function Table({ onWin, code }: { onWin: () => void; code: string }) {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
@@ -692,9 +693,9 @@ function Table({ onWin }: { onWin: () => void }) {
             <circle cx="180" cy="236" r="100" fill="url(#market-warm)" />
           </g>
           <g className="market__card">
-            <path d="M126 222L180 208L234 222V280L180 268L126 280Z" fill="#fffaf0" />
-            <path d="M180 208V268" stroke="#d9c8a8" strokeWidth="1.5" />
-            <path d="M136 234l34-8M136 246l34-8M136 258l24-6M190 226l34 8M190 238l34 8M190 250l24 6" stroke="#96303a" strokeWidth="2.4" strokeLinecap="round" />
+            <g transform="translate(100 210)">
+              <KeyShape code={code} />
+            </g>
           </g>
           <g className="market__cloche">
             <path d="M88 274a92 88 0 0 1 184 0Z" fill="url(#market-silver)" />
@@ -705,7 +706,7 @@ function Table({ onWin }: { onWin: () => void }) {
         </svg>
       </button>
       {open ? (
-        <p className="market__verdict">La table est pour vous deux.</p>
+        <p className="market__verdict">Pas de plat{'\u00a0'}: une clé.</p>
       ) : (
         <p className="market__line">Le plat est prêt. Soulevez la cloche.</p>
       )}
