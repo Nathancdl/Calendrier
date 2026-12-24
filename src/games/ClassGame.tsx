@@ -55,7 +55,7 @@ const PUPILS: Pupil[] = [
   {
     id: 'martin',
     name: 'Martin',
-    question: 'Comment Nathan prononce «\u00a0d’accord\u00a0»\u00a0?',
+    question: 'Comment je prononce «\u00a0d’accord\u00a0»\u00a0?',
     answers: ['baccord', 'bacord', 'baccor', 'bacor', 'bakkor', 'bakor', 'baccort', 'bacort'],
     typos: 0,
     hint: 'Indice\u00a0: changez juste la première lettre.',
