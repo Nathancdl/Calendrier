@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type ComponentType } from 're
 import { YEAR } from '../config'
 import { FAMILY_SIGNATURE, type FamilyGift, type FamilyId } from '../family'
 import { ClassGame } from '../games/ClassGame'
+import { NightGame } from '../games/NightGame'
 import { SyrupGame } from '../games/SyrupGame'
 import { forget, useStored } from '../useStored'
 import { Snow } from './Snow'
@@ -30,6 +31,13 @@ const GAMES: Record<FamilyId, FamilyGame> = {
     Component: SyrupGame,
     wonText: 'Bouteille pleine ♥',
     skipDelay: 20_000,
+  },
+  dodo: {
+    title: 'Mamie et papi de garde',
+    rule: 'Couchez les deux petites, puis sortez sans bruit.',
+    Component: NightGame,
+    wonText: 'Elles dorment ♥',
+    skipDelay: 25_000,
   },
 }
 

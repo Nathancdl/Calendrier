@@ -1,9 +1,10 @@
 /*
- * Les deux cadeaux de sa famille : une page secrète par couple, ouverte par un lien que Chloé transmet
- * depuis la porte 25. Chaque page a son jeu, puis le bouton qui ouvre le PDF.
+ * Les cadeaux des familles : une page secrète par couple, avec son jeu, puis le bouton qui ouvre le PDF.
+ * Les deux de FAMILY_GIFTS sont transmis par Chloé depuis la porte 25 ; celui de tes parents (PARENTS_GIFT)
+ * n'apparaît nulle part dans le calendrier : c'est toi qui envoies son lien.
  */
 
-export type FamilyId = 'classe' | 'sirop'
+export type FamilyId = 'classe' | 'sirop' | 'dodo'
 
 export type FamilyGift = {
   id: FamilyId
@@ -23,7 +24,7 @@ export type FamilyGift = {
   pdfLabel: string
 }
 
-/** ✏️ La signature sous les deux mots. */
+/** ✏️ La signature sous les mots. */
 export const FAMILY_SIGNATURE = 'Nathan'
 
 export const FAMILY_GIFTS: FamilyGift[] = [
@@ -46,17 +47,31 @@ export const FAMILY_GIFTS: FamilyGift[] = [
     shareText: 'Joyeux Noël\u00a0! Votre cadeau est ici\u00a0:',
     names: 'Caroline et Frank',
     emoji: '🎭',
-    title: 'Une soirée au théâtre',
+    title: 'Une sortie au théâtre',
     message: 'Deux places pour «\u00a0Le Rôti\u00a0», à la Comédie Saint-Martin.\nSamedi 6 février, à 16\u00a0h.\nJoyeux Noël\u00a0!',
     pdf: 'noel/theatre-d81a37c0657df27f.pdf',
     pdfLabel: 'Ouvrir vos places',
   },
 ]
 
+/** Le cadeau de tes parents. */
+const PARENTS_GIFT: FamilyGift = {
+  id: 'dodo',
+  token: '4634876e8876',
+  shareEmoji: '🌙',
+  shareText: 'Joyeux Noël\u00a0! Votre cadeau est ici\u00a0:',
+  names: 'Papa et Maman',
+  emoji: '🎭',
+  title: 'Une sortie au théâtre',
+  message: 'Deux places pour «\u00a0Le Rôti\u00a0», à la Comédie Saint-Martin.\nSamedi 13 février, à 16\u00a0h.\nJoyeux Noël\u00a0!',
+  pdf: 'noel/theatre-6ac6ecfd19aff97c.pdf',
+  pdfLabel: 'Ouvrir vos places',
+}
+
 /** La page de famille demandée par l'adresse, s'il y en a une. */
 export function familyFromUrl(): FamilyGift | undefined {
   const token = new URLSearchParams(window.location.search).get('noel')
-  return FAMILY_GIFTS.find((family) => family.token === token)
+  return [...FAMILY_GIFTS, PARENTS_GIFT].find((family) => family.token === token)
 }
 
 export const familyLink = (family: FamilyGift) =>
